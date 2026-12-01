@@ -1,0 +1,13 @@
+{
+  "name": "flight-price-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks live airline fares against the price Concur shows you",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
