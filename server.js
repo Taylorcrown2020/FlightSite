@@ -5,6 +5,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const places = require("./places");
 
 const PORT = process.env.PORT || 3000;
 const IGNAV_KEY = process.env.IGNAV_API_KEY || "";
@@ -316,6 +317,17 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === "POST" && url.pathname === "/api/search") return handleSearch(req, res);
   if (req.method === "POST" && url.pathname === "/api/book") return handleBook(req, res);
+  if (req.method === "GET" && url.pathname === "/api/places") {
+    // City and airport lookup for the From and To fields. Free: no API calls.
+    try {
+      const code = url.searchParams.get("code");
+      if (code) return send(res, 200, { airport: places.airportByCode(code) });
+      return send(res, 200, { results: places.search(url.searchParams.get("q") || "") });
+    } catch (e) {
+      console.error("Place search failed:", e.message);
+      return send(res, 500, { error: "Airport search is unavailable." });
+    }
+  }
   if (req.method === "GET" && url.pathname === "/api/config")
     return send(res, 200, { demo: DEMO, pinRequired: !!APP_PIN });
 
@@ -324,6 +336,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
+  setImmediate(() => { try { places.load(); } catch (e) { console.error("Could not load data/places.json:", e.message); } });
   console.log(`FareScout running at http://localhost:${PORT}`);
   console.log(DEMO ? "DEMO MODE: no IGNAV_API_KEY set, showing sample fares." : `LIVE MODE: searching real fares via Ignav (market ${MARKET}${THIRD_PARTY ? ", travel sites included" : ", airlines only"}).`);
 });

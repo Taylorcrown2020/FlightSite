@@ -44,11 +44,24 @@ Prices are the total for everyone in the search, taxes included. Tick **Include 
 
 Push this folder to GitHub. In your Render service go to **Environment**, delete `DUFFEL_API_KEY` if it is still there, add `IGNAV_API_KEY` with your key, and save. Render redeploys on its own. Add `APP_PIN` too if you want to stop strangers from spending your search credits.
 
+## City and airport search
+
+The From and To fields take a city, a town, an airport name or a code. Type "Dallas", "Forney TX", "heathrow" or "DFW" and pick from the list; for a town without an airport it shows the closest ones with the distance. This runs on your own server from `data/places.json` (`places.js` does the matching), so it is instant and never uses Ignav credits.
+
+* Airports: OurAirports (public domain), only airports with scheduled flights.
+* Cities: GeoNames (CC BY 4.0), every US town over 1,000 people and towns over 5,000 elsewhere. The footer credits both.
+
+To refresh the data, download `airports.csv` and `countries.csv` from github.com/davidmegginson/ourairports-data into a folder, run `npm install all-the-cities` there, copy in `data/build_geo.js`, and run `node build_geo.js`. You only need to do this once in a while.
+
+## Airline logos
+
+The logo strips and the Airlines page use real logo files in `public/assets/logos/`: a color version (`AA.png`) and a white version for the dark hero (`AA-w.png`). If one ever fails to load, the page falls back to a hosted copy, then to the airline name.
+
 ## Photos, video and logos
 
 * **Photos** load from Unsplash (free to use, including commercially, no attribution required). The site credits Unsplash in the footer anyway. If you would rather host them yourself, download each one and swap the `images.unsplash.com` address for your own file.
-* **Hero videos** are five free Mixkit clips that play one after another with a crossfade and loop forever: flying above the clouds, a plane flying through clouds, a daytime takeoff, a plane landing in the distance, and the sky through a plane window. Each clip plays up to 9 seconds (change `data-seconds` on `#heroVideos` in `index.html`). To add, remove or reorder clips, edit the `data-clips` list right there. For production, download the clips into `public/assets/travel/` and point the list at your own files so the site does not depend on Mixkit's servers. Phones get the smaller version of each clip, and a clip that will not load is skipped.
-* **Airline logos** load from a public airline logo library (assets.duffel.com). No account is needed for them. If one ever fails to load, the page tries `public/assets/logos/<IATA code>.svg`, then shows the airline name.
+* **Home hero.** The glowing light ribbons are drawn live in the browser, so there is no file to host. The floating screens on the right rotate through seven scenes; change how long each one stays with `data-hold` (in milliseconds) on each `lx-scene` in `index.html`. Two scenes play free Mixkit clips inside the card (flying above the clouds, and a plane landing). Each `<video>` there has a `data-hd` and `data-sd` address; phones get the smaller one. To host the clips yourself, download them into `public/assets/travel/` and point those two addresses at your files.
+* **Airline logos in search results** load from a public airline logo library (assets.duffel.com), since results can show any airline. If one fails, the airline code shows instead.
 
 ## Settings
 

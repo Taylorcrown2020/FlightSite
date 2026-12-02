@@ -3063,64 +3063,6 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
 }
 .hero-h1 .hl { color: var(--gold); }
 
-/* Video panel with sticker photos on top */
-.stage {
-  position: relative; width: 100%; max-width: 640px; margin: 30px auto 0;
-  aspect-ratio: 1 / 0.92; border-radius: 28px; overflow: hidden;
-  container-type: inline-size;
-  background: linear-gradient(160deg, #5fb8ff 0%, #1f6fb8 55%, #0b3360 100%);
-  box-shadow: 0 40px 90px rgba(2, 12, 30, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  isolation: isolate;
-}
-@media (min-width: 1000px) { .stage { margin: 0; justify-self: end; } }
-.stage-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-.stage::after {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 28, 54, 0.15) 0%, rgba(7, 28, 54, 0) 35%, rgba(7, 28, 54, 0.35) 100%);
-}
-.sscene { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.stk {
-  position: absolute; opacity: 0;
-  transform: translate3d(0, 4cqw, 0) rotate(var(--r, 0deg)) scale(0.94);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i, 0) * 110ms);
-  will-change: opacity, transform;
-}
-.sscene.is-on .stk { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)) scale(1); }
-.sscene.is-leaving .stk {
-  opacity: 0; transform: translate3d(0, -2.5cqw, 0) rotate(var(--r, 0deg)) scale(0.97);
-  transition-duration: 0.5s, 0.6s; transition-delay: calc(var(--i, 0) * 50ms);
-}
-.stk-in { animation: stk-float 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -2.3s); }
-@keyframes stk-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.3cqw); } }
-.stk-photo .stk-in {
-  background: #fff; padding: 1.3cqw; border-radius: 3.2cqw;
-  box-shadow: 0 3.4cqw 8cqw rgba(3, 15, 35, 0.45), 0 0 0 0.25cqw rgba(255, 255, 255, 0.6);
-}
-.stk-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2.1cqw; background: #cfe6fb; }
-.stk-chip .stk-in {
-  display: flex; align-items: center; gap: 1.8cqw;
-  background: #fff; color: var(--ink); border-radius: 999px;
-  padding: 1.7cqw 3cqw 1.7cqw 1.7cqw; font-size: 2.9cqw; font-weight: 700; white-space: nowrap;
-  box-shadow: 0 2.6cqw 6cqw rgba(3, 15, 35, 0.35);
-}
-.stk-chip i { width: 5.4cqw; height: 5.4cqw; border-radius: 50%; background: #8fd3ff; display: grid; place-items: center; flex-shrink: 0; }
-.stk-chip i svg { width: 3cqw; height: 3cqw; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.stk-chip i svg.fill { fill: var(--ink); stroke: none; transform: rotate(45deg); }
-.stk-chip small { display: block; font-size: 2.2cqw; font-weight: 600; color: #5a6f88; margin-top: 0.3cqw; }
-.stk-chip.good i { background: #c7f0dc; }
-.stage-dots { position: absolute; left: 0; right: 0; bottom: 3.4cqw; z-index: 3; display: flex; justify-content: center; gap: 1.4cqw; }
-.stage-dots button { width: 2cqw; height: 2cqw; min-width: 8px; min-height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s; }
-.stage-dots button.is-on { width: 6cqw; background: #fff; }
-@media (prefers-reduced-motion: reduce) {
-  .stk, .sscene.is-leaving .stk { transform: rotate(var(--r, 0deg)) !important; transition: opacity 0.6s ease !important; }
-  .stk-in { animation: none; }
-}
-@media (max-width: 999px) {
-  .hero .hero-media, .hero .stage { display: block !important; }
-  .stage { max-width: 520px; margin-top: 34px; }
-}
-
 /* Logo rail inside the hero: same background, white logos */
 .hero-logos { position: relative; z-index: 2; border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 26px 0 30px; }
 .hero-logos-label { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin-bottom: 18px; }
@@ -3383,87 +3325,6 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
 [hidden] { display: none !important; }
 .page-help .nav-help { color: var(--gold); }
 
-/* ==========================================================================
-   LIGHT HOME PAGE TOP
-   The video fills the whole hero. A soft white to sky blue wash keeps the
-   headline readable on the left and lets the clouds show through on the
-   right, where the sticker photos float with no box around them.
-   ========================================================================== */
-.hero--light { background: #eaf5ff !important; color: var(--ink); position: relative; overflow: hidden; }
-.hero-videos { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #cfe8ff 0%, #9fd0f7 100%); }
-.hero-videos video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0; transition: opacity 1.4s ease-in-out;
-}
-.hero-videos video.is-on { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .hero-videos video { transition-duration: 0.4s; } }
-.hero-wash {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(234, 245, 255, 0) 70%, rgba(234, 245, 255, 0.92) 100%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(243, 249, 255, 0.86) 34%, rgba(230, 244, 255, 0.4) 62%, rgba(230, 244, 255, 0.08) 100%);
-}
-@media (max-width: 999px) {
-  .hero-wash {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 249, 255, 0.86) 42%, rgba(230, 244, 255, 0.25) 66%, rgba(234, 245, 255, 0.9) 100%);
-  }
-}
-.hero--light .hero-inner, .hero--light .hero-logos { position: relative; z-index: 2; }
-.hero--light .hero-h1 { color: var(--ink); }
-.hero--light .hero-h1 .hl { color: #1f8ae0; }
-.hero--light .lede { color: #3b5573 !important; }
-.hero--light .eyebrow { color: #1d6fb8 !important; background: rgba(255, 255, 255, 0.85); border-color: #cfe3f5; }
-.hero--light .hero-accent { color: #1d6fb8; }
-.hero--light .btn--gold { background: var(--ink); color: #fff; }
-.hero--light .btn--gold:hover { background: #164070; }
-.hero--light .btn--gold .btn__arrow { background: #8fd3ff; }
-.hero--light .btn--gold .btn__arrow svg { stroke: var(--ink); }
-.hero--light .btn--ghost { border-color: rgba(10, 37, 64, 0.35); color: var(--ink); background: rgba(255, 255, 255, 0.6); }
-.hero--light .btn--ghost:hover { background: #fff; }
-.hero--light .proof { background: rgba(255, 255, 255, 0.78); border-color: #d6e8f7; box-shadow: 0 10px 30px rgba(10, 37, 64, 0.08); }
-.hero--light .proof p { color: #3b5573; }
-.hero--light .proof p strong { color: var(--ink); }
-@media (max-width: 999px) { .hero--light .hero-cta .btn--ghost { border-color: rgba(10, 37, 64, 0.35); } }
-
-/* Stickers float straight on the video: no panel, no frame */
-.hero--light .stage { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-.hero--light .stage::after { display: none; }
-.hero--light .stk-photo .stk-in { box-shadow: 0 3.4cqw 8cqw rgba(10, 37, 64, 0.28), 0 0 0 0.25cqw rgba(255, 255, 255, 0.8); }
-.hero--light .stage-dots button { background: rgba(10, 37, 64, 0.25); }
-.hero--light .stage-dots button.is-on { background: var(--ink); }
-
-/* Logos on the light hero: full color */
-.hero--light .hero-logos { border-top-color: rgba(10, 37, 64, 0.08); }
-.hero--light .hero-logos-label { color: #5a6f88; }
-.hero--light .hero-logos .logo-slot img { filter: none; opacity: 1; }
-.hero--light .hero-logos .logo-word { color: var(--ink); opacity: 0.7; }
-
-/* Light top bar and nav on the home page */
-.page-index .ann { background: #d9efff; color: var(--ink); border-bottom-color: rgba(10, 37, 64, 0.08); }
-.page-index .ann a { color: #1d6fb8; border-bottom-color: rgba(29, 111, 184, 0.5); }
-.page-index nav,
-.page-index nav.mega-open,
-.page-index nav:has(.nav-links > li.has-mega:hover),
-.page-index nav:has(.nav-links > li.has-mega:focus-within) {
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(10, 37, 64, 0.08);
-}
-.page-index .nav-logo { color: var(--ink); }
-.page-index .nav-logo em { color: #1f8ae0; }
-.page-index .nav-links > li > a, .page-index .nav-links > li > button, .page-index .nav-help { color: var(--ink); }
-.page-index .nav-cta { background: var(--ink); color: #fff; }
-.page-index .mobile-menu-btn { border-color: rgba(10, 37, 64, 0.25); }
-.page-index .mobile-menu-btn span { background: var(--ink); }
-@media (min-width: 1000px) {
-  .page-index .mega { background: #fff; box-shadow: 0 30px 60px rgba(10, 37, 64, 0.14); border-top: 1px solid rgba(10, 37, 64, 0.06); }
-  .page-index .mega h5 { color: #1d6fb8; border-bottom-color: rgba(10, 37, 64, 0.1); }
-  .page-index .mega a { color: var(--ink); }
-  .page-index .mega a span { color: #5a6f88; }
-  .page-index .mega a:hover span { color: var(--ink); }
-}
-
 /* One continuous dark block for travelers, stats and Book smart. The glow
    sits around the stats, away from every edge, so it is never cut off. */
 .ink-block .ink-art { bottom: auto; top: 26%; left: -26%; width: 110%; opacity: 0.5; }
@@ -3495,6 +3356,226 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
 .bk-go svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 .book-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted-l); }
 .book-panel > .book-note:first-child { margin-top: 0; }
+
+/* ==========================================================================
+   HOME HERO: deep navy, glowing light ribbons, floating screens on the right,
+   airline logos along the bottom.
+   ========================================================================== */
+.page-index { --lux-bg: #050f20; }
+.hero--lux {
+  background: var(--lux-bg) !important; color: #fff; position: relative; overflow: hidden;
+  display: flex !important; flex-direction: column;
+  min-height: calc(100svh - var(--ann-h) - var(--nav-h));
+}
+.lux-ribbons { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.lux-vignette {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 78% 45%, rgba(43, 143, 220, 0.10), transparent 70%),
+    linear-gradient(90deg, rgba(5, 15, 32, 0.55) 0%, rgba(5, 15, 32, 0.15) 42%, rgba(5, 15, 32, 0) 60%),
+    linear-gradient(180deg, rgba(5, 15, 32, 0) 75%, rgba(5, 15, 32, 0.7) 100%);
+}
+.lux-inner {
+  position: relative; z-index: 2; flex: 1; width: 100%; max-width: var(--max); margin: 0 auto;
+  padding: 34px var(--gut) 18px; display: grid; gap: 34px; align-items: center;
+}
+@media (min-width: 1000px) {
+  .lux-inner { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 48px; padding: 48px var(--gut) 24px; }
+}
+.lux-h1 { margin: 0; font-size: clamp(36px, 4.15vw, 62px); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; color: #fff; max-width: 12.5em; text-wrap: balance; }
+.lux-sub { margin: 22px 0 0; font-size: clamp(16px, 1.22vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, 0.8); max-width: 32em; }
+.lux-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.lux-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px;
+  border-radius: 3px; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.lux-btn--fill { background: #8fd3ff; color: #06152b; }
+.lux-btn--fill:hover { background: #c4e8ff; }
+.lux-btn--line { border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; }
+.lux-btn--line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+@media (max-width: 520px) { .lux-btn { flex: 1; padding: 0 18px; } }
+
+/* Stage: everything inside sizes off the stage width (cqw), so it scales cleanly */
+.lux-stage { position: relative; width: 100%; max-width: 620px; aspect-ratio: 1 / 0.8; container-type: inline-size; justify-self: center; }
+@media (min-width: 1000px) { .lux-stage { justify-self: end; } }
+@media (max-width: 999px) { .lux-stage { max-width: 540px; } }
+.lx-scene { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+.lx-scene.is-on, .lx-scene.is-leaving { visibility: visible; }
+.lx {
+  position: absolute; opacity: 0;
+  transform: translate3d(0, 3.5cqw, 0) scale(0.93);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 150ms);
+  will-change: opacity, transform;
+}
+.lx-scene.is-on .lx { opacity: 1; transform: none; }
+.lx-scene.is-leaving .lx {
+  opacity: 0; transform: translate3d(0, -2cqw, 0) scale(0.97);
+  transition-duration: 0.5s, 0.6s; transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Photo and video cards */
+.lx-media { border-radius: 1.6cqw; overflow: hidden; background: #0d2340; box-shadow: 0 3cqw 8cqw rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.lx-media img, .lx-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lx-scene.is-on .lx-media > img, .lx-scene.is-on .lx-media > video { animation: none; }
+.lx-caption::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 15, 32, 0) 35%, rgba(5, 15, 32, 0.65) 100%); }
+.lx-caption span { position: absolute; left: 6%; bottom: 9%; z-index: 1; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 3.7cqw; line-height: 1.05; letter-spacing: 0.06em; text-transform: uppercase; animation: none !important; }
+
+/* Fares card with the glass action bar */
+.lx-panel { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 2.4cqw; padding: 1.2cqw; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4cqw 10cqw rgba(0, 0, 0, 0.6); }
+.lx-panel > * { animation: none !important; }
+.lx-sheet { background: #fff; color: #0a2540; border-radius: 1.6cqw; padding: 2.2cqw 2.8cqw 1cqw; }
+.lx-sheet-h { display: flex; align-items: center; gap: 1.6cqw; font-size: 2.5cqw; padding-bottom: 1.2cqw; }
+.lx-sheet-h b { font-weight: 600; }
+.lx-sheet-h span { font-size: 2cqw; color: #6b7f96; }
+.lx-sheet-h i { margin-left: auto; width: 2cqw; height: 0.3cqw; background: #8a9bb0; border-radius: 1px; }
+.lx-row { display: flex; align-items: center; gap: 2.4cqw; padding: 1.5cqw 0; border-top: 1px solid #edf2f7; }
+.lx-row > div { flex: 1; min-width: 0; }
+.lx-logo { width: 9.5cqw; height: 9.5cqw; flex-shrink: 0; border-radius: 1.3cqw; background: #eef5fc; display: grid; place-items: center; }
+.lx-logo img { width: 68%; height: 68%; object-fit: contain; }
+.lx-row p { margin: 0 0 0.4cqw; display: flex; align-items: baseline; gap: 1.6cqw; font-size: 3cqw; }
+.lx-row p b { font-weight: 700; letter-spacing: -0.02em; }
+.lx-row p em { font-style: normal; font-size: 1.9cqw; font-weight: 600; color: #0f8a5c; }
+.lx-row small { display: block; font-size: 1.85cqw; line-height: 1.45; color: #6b7f96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lx-grip { width: 1.4cqw; height: 2.4cqw; background: radial-gradient(circle, #9aabbd 42%, transparent 46%) 0 0 / 0.7cqw 0.8cqw; }
+.lx-row--late { opacity: 0; transform: translateY(1.6cqw); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.lx-scene.is-on .lx-row--late { opacity: 1; transform: none; transition-delay: 1s; }
+.lx-bar { position: relative; display: flex; align-items: center; gap: 2.4cqw; padding: 1.4cqw 1.2cqw 0.3cqw; font-size: 2.2cqw; color: rgba(255, 255, 255, 0.85); }
+.lx-chip { border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 1cqw; padding: 0.9cqw 1.8cqw; }
+.lx-save { margin-left: auto; display: inline-flex; align-items: center; gap: 0.9cqw; }
+.lx-save svg { width: 2.4cqw; height: 2.4cqw; fill: none; stroke: currentColor; stroke-width: 2; }
+.lx-book { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.9cqw; background: #fff; color: #0a2540; font-weight: 700; border-radius: 1cqw; padding: 0.9cqw 2.2cqw; }
+.lx-book svg { width: 2.4cqw; height: 2.4cqw; fill: currentColor; transform: rotate(45deg); }
+.lx-tap { position: absolute; right: -2.2cqw; top: 50%; width: 15cqw; height: 15cqw; margin-top: -7cqw; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: 0 0 4cqw rgba(143, 211, 255, 0.25); opacity: 0; transform: scale(0.2); }
+.lx-scene.is-on .lx-tap { animation: lx-tap 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2.3s both; }
+.lx-scene.is-on .lx-book { animation: lx-press 0.5s ease 2.45s both; }
+@keyframes lx-tap { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: scale(0.92); } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes lx-press { 0% { transform: scale(1); } 40% { transform: scale(0.93); background: #8fd3ff; } 100% { transform: scale(1); background: #8fd3ff; } }
+
+/* Device frames: stacked screens and the destination page */
+.lx-device { background: #13233a; border-radius: 2cqw; padding: 0.9cqw; box-shadow: 0 4cqw 9cqw rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.lx-paper { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1.2cqw; background: #f6f9fc; color: #0a2540; }
+.lx-stats { padding: 2.8cqw 3.2cqw; font-family: Georgia, 'Times New Roman', serif; }
+.lx-stats p { margin: 0 0 1.2cqw; font-size: 4.3cqw; line-height: 1.1; padding-bottom: 1.2cqw; border-bottom: 1px solid #e3ebf3; }
+.lx-stats small { font-family: Inter, system-ui, sans-serif; font-size: 1.7cqw; color: #6b7f96; margin-left: 0.8cqw; }
+.lx-photo img { width: 100%; height: 100%; object-fit: cover; }
+.lx-feature p { margin: 3.2cqw 0 0; text-align: center; font-family: Georgia, 'Times New Roman', serif; font-size: 4.3cqw; line-height: 1.05; }
+.lx-feature img { position: absolute; left: 6%; bottom: 6%; width: 88%; height: 46%; object-fit: cover; border-radius: 0.8cqw; }
+.lx-dest { aspect-ratio: 16 / 10; }
+.lx-dest img { width: 100%; height: 100%; object-fit: cover; }
+.lx-dest::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 15, 32, 0) 40%, rgba(5, 15, 32, 0.6) 100%); }
+.lx-dest p { position: absolute; left: 0; right: 0; bottom: 9%; z-index: 1; margin: 0; text-align: center; color: #fff; font-family: Georgia, 'Times New Roman', serif; font-size: 5.6cqw; line-height: 1.05; }
+.lx-dest small { display: block; margin-top: 1cqw; font-family: Inter, system-ui, sans-serif; font-size: 1.7cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; }
+.lx-pill { display: flex; align-items: center; gap: 3cqw; padding: 1.5cqw 2.4cqw; border-radius: 1.4cqw; background: rgba(22, 40, 66, 0.72); border: 1px solid rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; font-size: 2.3cqw; font-weight: 600; white-space: nowrap; box-shadow: 0 2cqw 5cqw rgba(0, 0, 0, 0.45); }
+.lx-pill svg { width: 2.6cqw; height: 2.6cqw; fill: none; stroke: currentColor; stroke-width: 2; animation: none !important; }
+.lx-pass { background: #fff; color: #0a2540; border-radius: 1.4cqw; padding: 2cqw 2.2cqw 2.2cqw; box-shadow: 0 3cqw 7cqw rgba(0, 0, 0, 0.5); }
+.lx-pass > * { animation: none !important; }
+.lx-pass b { display: block; font-size: 5.6cqw; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+.lx-pass small { display: block; font-size: 1.7cqw; color: #6b7f96; margin-top: 0.8cqw; }
+.lx-pass span { display: flex; gap: 0.6cqw; margin-top: 1.6cqw; }
+.lx-pass i { flex: 1; height: 1.6cqw; border-radius: 0.3cqw; background: #8fd3ff; }
+.lx-pass i:nth-child(2) { background: #0a2540; }
+.lx-pass i:nth-child(3) { background: #dfeaf5; }
+
+/* Phone and fare chart */
+.lx-phone { background: #0d1a2c; border-radius: 4.6cqw; padding: 1.1cqw; box-shadow: 0 4cqw 10cqw rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.lx-screen { position: relative; aspect-ratio: 9 / 18.5; overflow: hidden; border-radius: 3.6cqw; background: #fff; color: #0a2540; padding: 3cqw 2.4cqw 0; animation: none !important; }
+.lx-app-h { display: flex; align-items: center; gap: 1.4cqw; font-size: 2.4cqw; }
+.lx-app-h b { font-weight: 800; letter-spacing: -0.02em; }
+.lx-app-h span { margin-left: auto; border: 1px solid #d4e0ec; border-radius: 99px; padding: 0.4cqw 1.4cqw; font-size: 1.5cqw; }
+.lx-app-h i { width: 2.4cqw; height: 1.6cqw; border-top: 0.3cqw solid #0a2540; border-bottom: 0.3cqw solid #0a2540; }
+.lx-app-t { margin: 4.4cqw 0 1cqw; font-family: Georgia, 'Times New Roman', serif; font-size: 4.4cqw; line-height: 1; }
+.lx-app-s { display: block; font-size: 1.55cqw; color: #6b7f96; }
+.lx-screen img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 48%; object-fit: cover; }
+.lx-chart { background: #fff; color: #0a2540; border-radius: 2cqw; padding: 2.4cqw 2.6cqw 2.2cqw; box-shadow: 0 4cqw 10cqw rgba(0, 0, 0, 0.55), 0 0 0 0.9cqw rgba(255, 255, 255, 0.16); }
+.lx-chart > * { animation: none !important; }
+.lx-chart-l { display: block; font-size: 1.8cqw; color: #6b7f96; }
+.lx-chart p { margin: 0.6cqw 0 1.4cqw; display: flex; align-items: baseline; gap: 1.4cqw; }
+.lx-chart p b { font-size: 4.6cqw; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lx-chart p em { font-style: normal; font-size: 2cqw; font-weight: 700; color: #0f8a5c; }
+.lx-chart svg { display: block; width: 100%; height: auto; aspect-ratio: 200 / 90; overflow: visible; }
+.lx-chart path { fill: none; stroke: #2b8fdc; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.lx-scene.is-on .lx-chart path { animation: lx-draw 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards !important; }
+@keyframes lx-draw { to { stroke-dashoffset: 0; } }
+.lx-chart-b { display: flex; gap: 1.6cqw; margin-top: 1.8cqw; }
+.lx-chart-b i { flex: 1; height: 1cqw; border-radius: 99px; background: #e3ebf3; }
+
+/* App dock */
+.lx-dock { display: flex; justify-content: center; gap: 3.6cqw; padding: 3cqw 4cqw; border-radius: 4cqw; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 4cqw 10cqw rgba(0, 0, 0, 0.55); }
+.lx-dock > * { animation: none; }
+.lx-ico { width: 12.5cqw; aspect-ratio: 1; border-radius: 3cqw; display: grid; place-items: center; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.4); }
+.lx-ico svg { width: 6cqw; height: 6cqw; }
+.lx-ico--cal { background: #fff; color: #0a2540; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.lx-ico--cal small { font-size: 1.7cqw; font-weight: 700; color: #e0483e; letter-spacing: 0.06em; }
+.lx-ico--cal b { font-size: 5cqw; font-weight: 400; line-height: 1; }
+.lx-ico--fs { background: linear-gradient(160deg, #d6f0ff, #8fd3ff); }
+.lx-ico--fs svg { fill: #0a2540; transform: rotate(45deg); }
+.lx-ico--map { background: linear-gradient(160deg, #4fb3ff, #1d6fb8); }
+.lx-ico--map svg, .lx-ico--bag svg { fill: none; stroke: #fff; stroke-width: 1.8; }
+.lx-ico--bag { background: #1d3554; }
+.lx-ico--bag svg { stroke: #8fd3ff; }
+.lx-scene.is-on .lx-ico--fs { animation: lx-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both; }
+@keyframes lx-pop { from { transform: none; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.4); } to { transform: translateY(-38%) scale(1.14); box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, 0.5), 0 0 6cqw rgba(143, 211, 255, 0.45); } }
+
+/* Logos along the bottom of the hero */
+.lux-logos { border-top: 0 !important; padding: 10px 0 26px !important; }
+.lux-logos .logo-slot img { opacity: 0.72; }
+.lux-logos .logos-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+/* Nav and top bar on the home page: same navy as the hero, solid once you scroll */
+.page-index .ann { background: var(--lux-bg); border-bottom-color: rgba(143, 211, 255, 0.1); }
+.page-index nav { background: var(--lux-bg); border-bottom-color: transparent; }
+.page-index nav.is-scrolled, .page-index nav.mega-open,
+.page-index nav:has(.nav-links > li.has-mega:hover), .page-index nav:has(.nav-links > li.has-mega:focus-within) { background: #0c1d35; border-bottom-color: rgba(255, 255, 255, 0.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx, .lx-scene.is-leaving .lx { transform: none !important; transition: opacity 0.6s ease !important; }
+  .lx-scene.is-on .lx-ico--fs, .lx-scene.is-on .lx-tap, .lx-scene.is-on .lx-book { animation: none !important; }
+  .lx-chart path { stroke-dashoffset: 0; }
+}
+/* Short laptop screens: keep the logo strip inside the first view */
+@media (min-width: 1000px) and (max-height: 800px) {
+  .lux-inner { padding-top: 26px; padding-bottom: 6px; }
+  .lux-stage { max-width: 540px; }
+  .lux-logos { padding: 6px 0 18px !important; }
+}
+
+/* ---- City or airport picker ---------------------------------------------- */
+.place { position: relative; }
+.place-in { text-overflow: ellipsis; }
+.place-in.is-bad { border-color: #d2694a !important; box-shadow: 0 0 0 3px rgba(210, 105, 74, 0.15); }
+@media (max-width: 599px) { .sf-grid .place { grid-column: 1 / -1; } }
+.place-list {
+  position: absolute; z-index: 60; top: calc(100% + 6px); left: 0; width: max(100%, 380px); max-width: calc(100vw - 32px);
+  max-height: min(400px, 60vh); overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; padding: 6px; list-style: none; background: #fff; color: var(--ink);
+  border: 1px solid var(--line-l); border-radius: 14px; box-shadow: 0 24px 60px rgba(10, 37, 64, 0.2);
+  text-align: left; letter-spacing: normal; text-transform: none;
+}
+@media (max-width: 599px) { .place-list { width: 100%; max-width: none; } }
+.place-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+.place-list li[aria-selected="true"], .place-list li:hover { background: #eef6fe; }
+.place-list li i { width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; display: grid; place-items: center; background: #eaf5ff; color: #1d6fb8; }
+.place-list li i svg { width: 16px; height: 16px; }
+.pl-city i svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.pl-air i svg { fill: currentColor; transform: rotate(45deg); }
+.pl-air.nested { padding-left: 30px; }
+.pl-air.nested i { width: 26px; height: 26px; background: transparent; color: #7a8da3; }
+.pl-t { flex: 1; min-width: 0; }
+.pl-t b { display: block; font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-t small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--muted-l); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-air.nested .pl-t b { font-weight: 600; font-size: 14px; }
+.pl-code { flex-shrink: 0; font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; color: #1d6fb8; background: #eaf5ff; padding: 4px 8px; border-radius: 6px; }
+.pl-city + .pl-air.nested { margin-top: -2px; }
+.place-list li.pl-empty { cursor: default; color: var(--muted-l); font-size: 14px; }
+.place-list li.pl-empty:hover { background: none; }
+
+/* Logos: bundled files. White versions in the dark hero, full color elsewhere. */
+.logo-word.rl-off { display: none !important; }
+.lux-logos .logo-slot img { filter: none !important; opacity: 0.78; }
+.airline-card .al-logo { min-width: 0; overflow: hidden; }
+.airline-card .al-logo img { min-width: 0; flex-shrink: 1; height: auto; }
 </style>
 </head>
 <body class="page-index">
@@ -3641,154 +3722,190 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
     </div>
 </div>
 <!-- ═══════════════ HERO ═══════════════ -->
-<header class="hero hero--light" id="top">
-    <!-- Hero videos: these clips play one after another with a crossfade and
-         loop forever. Edit the list in data-clips to add, remove or reorder.
-         Each clip needs a "hd" and an "sd" address; your own files work too,
-         for example {"hd":"assets/travel/clip1.mp4","sd":"assets/travel/clip1.mp4"}. -->
-    <div class="hero-videos" id="heroVideos" data-seconds="9" data-clips='[
-        {"name":"Flying above the clouds","hd":"https://assets.mixkit.co/videos/11303/11303-720.mp4","sd":"https://assets.mixkit.co/videos/11303/11303-360.mp4"},
-        {"name":"Plane flying through clouds","hd":"https://assets.mixkit.co/videos/17999/17999-720.mp4","sd":"https://assets.mixkit.co/videos/17999/17999-360.mp4"},
-        {"name":"Airplane take off during the day","hd":"https://assets.mixkit.co/videos/7031/7031-720.mp4","sd":"https://assets.mixkit.co/videos/7031/7031-360.mp4"},
-        {"name":"Airplane landing in the distance","hd":"https://assets.mixkit.co/videos/7035/7035-720.mp4","sd":"https://assets.mixkit.co/videos/7035/7035-360.mp4"},
-        {"name":"Sky through a plane window","hd":"https://assets.mixkit.co/videos/4368/4368-720.mp4","sd":"https://assets.mixkit.co/videos/4368/4368-360.mp4"}
-    ]'>
-        <video class="is-on" muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1200&q=72"></video>
-        <video muted playsinline preload="none"></video>
-    </div>
-    <div class="hero-wash" aria-hidden="true"></div>
-    <div class="hero-inner">
-        <div class="hero-text">
-            <span class="eyebrow hero-in" style="--d:.05s">Flights &middot; Live fares &middot; Airlines and travel sites</span>
-            <h1 class="h-xl hero-h1"><span class="w"><i style="--d:0.000s">Find</i></span> <span class="w"><i style="--d:0.055s">the</i></span> <span class="w"><i class="hl" style="--d:0.110s">lowest</i></span> <span class="w"><i class="hl" style="--d:0.165s">fare</i></span> <span class="w"><i style="--d:0.220s">before</i></span> <span class="w"><i style="--d:0.275s">you</i></span> <span class="w"><i style="--d:0.330s">book.</i></span></h1>
-            <p class="hero-accent hero-in" style="--d:.5s">Live fares. Every major airline. Answers in seconds.</p>
-            <p class="lede hero-in" style="--d:.58s">Search live fares across airlines and travel sites in seconds. Got a quote from a travel site, an agent or a booking tool? Add it and we will tell you right away if there is a cheaper flight.</p>
+<header class="hero hero--lux" id="top">
+    <!-- Glowing light ribbons, drawn live on a canvas behind everything -->
+    <canvas class="lux-ribbons" id="luxRibbons" aria-hidden="true"></canvas>
+    <div class="lux-vignette" aria-hidden="true"></div>
 
-            <div class="hero-cta hero-in" style="--d:.66s">
-                <a class="btn btn--gold" href="flights.html">
-                    Search flights
-                    <span class="btn__arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-                </a>
-                <a class="btn btn--ghost" href="how-it-works.html">How it works</a>
+    <div class="lux-inner">
+        <div class="lux-text">
+            <h1 class="lux-h1 hero-in" style="--d:.05s">The fare finder for travelers who never overpay</h1>
+            <p class="lux-sub hero-in" style="--d:.2s">Search live fares from airlines and travel sites, check any price you were quoted, and book the lowest one in seconds.</p>
+            <div class="lux-cta hero-in" style="--d:.32s">
+                <a class="lux-btn lux-btn--fill" href="flights.html">Search flights</a>
+                <a class="lux-btn lux-btn--line" href="how-it-works.html">How it works</a>
             </div>
+        </div>
 
-            <div class="proof hero-in" style="--d:.76s">
-                <div class="proof-codes">
-                    <span><img src="https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/AA.svg" alt="American Airlines" onerror="this.parentNode.remove()"></span>
-                    <span><img src="https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/UA.svg" alt="United" onerror="this.parentNode.remove()"></span>
-                    <span><img src="https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/BA.svg" alt="British Airways" onerror="this.parentNode.remove()"></span>
-                    <span><img src="https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/AS.svg" alt="Alaska Airlines" onerror="this.parentNode.remove()"></span>
+        <!-- Floating screens. One scene shows at a time; each piece slides in on
+             its own beat (--i). Videos inside the cards come from Mixkit and only
+             play while their scene is showing. -->
+        <div class="lux-stage" id="luxStage" aria-hidden="true">
+
+            <!-- 1 · Plane video with traveler photos -->
+            <div class="lx-scene is-on" data-hold="4600">
+                <div class="lx lx-media" style="--i:0;left:0;top:6%;width:76%;aspect-ratio:16/10">
+                    <video muted playsinline loop preload="metadata" poster="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=72"
+                        data-hd="https://assets.mixkit.co/videos/11303/11303-720.mp4" data-sd="https://assets.mixkit.co/videos/11303/11303-360.mp4"></video>
                 </div>
-                <p><strong>Airlines and travel sites</strong> searched live, taxes included</p>
-            </div>
-        </div>
-
-        <!-- Interactive side: sticker photos floating over the hero video -->
-        <div class="stage" id="stage" aria-hidden="true">
-
-
-            <div class="sscene is-on">
-                <div class="stk stk-photo" style="--i:0;--r:-4deg;left:7%;top:9%;width:56%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=72" alt="" style="aspect-ratio:4/3"></div></div>
-                <div class="stk stk-photo" style="--i:1;--r:5deg;left:57%;top:34%;width:35%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1650113794972-56031832c0db?auto=format&fit=crop&w=600&q=72" alt="" style="aspect-ratio:3/4"></div></div>
-                <div class="stk stk-chip" style="--i:2;--r:-2deg;left:9%;top:70%"><div class="stk-in"><i><svg class="fill" viewBox="0 0 24 24"><use href="#i-plane"/></svg></i><span>Live fares<small>Taxes included</small></span></div></div>
+                <div class="lx lx-media" style="--i:1;left:40%;top:55%;width:38%;aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1559329373-523c3738f919?auto=format&fit=crop&w=600&q=72" alt=""></div>
+                <div class="lx lx-media" style="--i:2;left:80%;top:45%;width:24%;aspect-ratio:3/4"><img src="https://images.unsplash.com/photo-1650113794972-56031832c0db?auto=format&fit=crop&w=400&q=72" alt=""></div>
             </div>
 
-            <div class="sscene">
-                <div class="stk stk-photo" style="--i:0;--r:4deg;left:48%;top:7%;width:42%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1559329373-523c3738f919?auto=format&fit=crop&w=600&q=72" alt="" style="aspect-ratio:3/4"></div></div>
-                <div class="stk stk-photo" style="--i:1;--r:-5deg;left:6%;top:26%;width:48%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1605590427165-3884d6aa6731?auto=format&fit=crop&w=900&q=72" alt="" style="aspect-ratio:4/3"></div></div>
-                <div class="stk stk-chip good" style="--i:2;--r:2deg;left:9%;top:73%"><div class="stk-in"><i><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i><span>Cheaper fare found<small>Compared with your quote</small></span></div></div>
+            <!-- 2 · Fares card; the cursor taps Book -->
+            <div class="lx-scene" data-hold="5400">
+                <div class="lx lx-panel" style="--i:0;left:12%;top:20%;width:76%">
+                    <div class="lx-sheet">
+                        <div class="lx-sheet-h"><b>Cheapest fares</b><span>DFW to LAX</span><i></i></div>
+                        <div class="lx-row">
+                            <span class="lx-logo"><img src="https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/AA.svg" alt=""></span>
+                            <div><p><b>$188.90</b><em>Nonstop</em></p><small>American &middot; 7:15am to 8:55am</small><small>Dallas DFW to Los Angeles LAX</small></div>
+                            <span class="lx-grip"></span>
+                        </div>
+                        <div class="lx-row lx-row--late">
+                            <span class="lx-logo"><img src="https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/AS.svg" alt=""></span>
+                            <div><p><b>$203.40</b><em>Nonstop</em></p><small>Alaska &middot; 2:20pm to 3:55pm</small><small>Dallas DFW to Los Angeles LAX</small></div>
+                            <span class="lx-grip"></span>
+                        </div>
+                    </div>
+                    <div class="lx-bar">
+                        <span class="lx-chip">&times;&nbsp; 2 selected</span>
+                        <span class="lx-save"><svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>Save</span>
+                        <span class="lx-book"><svg viewBox="0 0 24 24"><path d="M22 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Book</span>
+                        <span class="lx-tap"></span>
+                    </div>
+                </div>
             </div>
 
-            <div class="sscene">
-                <div class="stk stk-photo" style="--i:0;--r:-3deg;left:8%;top:9%;width:39%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1603792835233-f4f7c2497d4f?auto=format&fit=crop&w=600&q=72" alt="" style="aspect-ratio:3/4"></div></div>
-                <div class="stk stk-photo" style="--i:1;--r:4deg;left:44%;top:20%;width:48%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1499063078284-f78f7d89616a?auto=format&fit=crop&w=900&q=72" alt="" style="aspect-ratio:4/3"></div></div>
-                <div class="stk stk-chip" style="--i:2;--r:-2deg;left:46%;top:71%"><div class="stk-in"><i><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i><span>Taxes and fees included</span></div></div>
+            <!-- 3 · Landing video with a destination photo -->
+            <div class="lx-scene" data-hold="4600">
+                <div class="lx lx-media" style="--i:0;left:4%;top:4%;width:74%;aspect-ratio:16/10">
+                    <video muted playsinline loop preload="none" poster="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=900&q=72"
+                        data-hd="https://assets.mixkit.co/videos/7035/7035-720.mp4" data-sd="https://assets.mixkit.co/videos/7035/7035-360.mp4"></video>
+                </div>
+                <div class="lx lx-media lx-caption" style="--i:1;left:36%;top:52%;width:46%;aspect-ratio:16/10"><img src="https://images.unsplash.com/photo-1507876466758-bc54f384809c?auto=format&fit=crop&w=700&q=72" alt=""><span>Fly more.<br>Pay less.</span></div>
+                <div class="lx lx-media" style="--i:2;left:84%;top:40%;width:20%;aspect-ratio:3/4"><img src="https://images.unsplash.com/photo-1603792835233-f4f7c2497d4f?auto=format&fit=crop&w=400&q=72" alt=""></div>
             </div>
 
-            <div class="sscene">
-                <div class="stk stk-photo" style="--i:0;--r:-4deg;left:7%;top:14%;width:50%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1606768666853-403c90a981ad?auto=format&fit=crop&w=900&q=72" alt="" style="aspect-ratio:4/3"></div></div>
-                <div class="stk stk-photo" style="--i:1;--r:5deg;left:54%;top:8%;width:37%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1627923146572-5e3d07f32980?auto=format&fit=crop&w=600&q=72" alt="" style="aspect-ratio:3/4"></div></div>
-                <div class="stk stk-chip" style="--i:2;--r:2deg;left:10%;top:70%"><div class="stk-in"><i><svg viewBox="0 0 24 24"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></i><span>Round trip or one way</span></div></div>
+            <!-- 4 · Stacked screens: savings, cabin, destination -->
+            <div class="lx-scene" data-hold="4400">
+                <div class="lx lx-device" style="--i:0;left:30%;top:2%;width:46%">
+                    <div class="lx-paper lx-stats"><p>$140 <small>saved</small></p><p>35% <small>less than the quote</small></p><p>3 <small>cheaper fares</small></p></div>
+                </div>
+                <div class="lx lx-device" style="--i:1;left:50%;top:16%;width:44%">
+                    <div class="lx-paper lx-photo"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=72" alt=""></div>
+                </div>
+                <div class="lx lx-device" style="--i:2;left:14%;top:34%;width:46%">
+                    <div class="lx-paper lx-feature"><p>Finding your<br>perfect fare</p><img src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?auto=format&fit=crop&w=600&q=72" alt=""></div>
+                </div>
             </div>
 
-            <div class="sscene">
-                <div class="stk stk-photo" style="--i:0;--r:-5deg;left:9%;top:11%;width:38%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1533742518245-0798fd1f999a?auto=format&fit=crop&w=600&q=72" alt="" style="aspect-ratio:3/4"></div></div>
-                <div class="stk stk-photo" style="--i:1;--r:3deg;left:44%;top:28%;width:47%"><div class="stk-in"><img src="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=900&q=72" alt="" style="aspect-ratio:4/3"></div></div>
-                <div class="stk stk-chip" style="--i:2;--r:-2deg;left:44%;top:12%"><div class="stk-in"><i><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></i><span>Compare any quote</span></div></div>
+            <!-- 5 · Phone with a falling fare chart -->
+            <div class="lx-scene" data-hold="4800">
+                <div class="lx lx-phone" style="--i:0;left:28%;top:0;width:30%">
+                    <div class="lx-screen">
+                        <div class="lx-app-h"><b>FS</b><span>Alerts</span><i></i></div>
+                        <p class="lx-app-t">Honolulu, HI</p>
+                        <small class="lx-app-s">DFW to HNL &middot; Mar 14 to 21</small>
+                        <img src="https://images.unsplash.com/photo-1507876466758-bc54f384809c?auto=format&fit=crop&w=400&q=72" alt="">
+                    </div>
+                </div>
+                <div class="lx lx-chart" style="--i:1;left:46%;top:16%;width:38%">
+                    <span class="lx-chart-l">Fare to Honolulu</span>
+                    <p><b data-from="512" data-to="389">$512</b><em>-24%</em></p>
+                    <svg viewBox="0 0 200 90" preserveAspectRatio="none"><path d="M4 14 C 30 10, 40 30, 62 28 S 96 46, 112 44 S 150 70, 168 66 S 190 78, 196 80"/></svg>
+                    <div class="lx-chart-b"><i></i><i></i><i></i><i></i></div>
+                </div>
             </div>
 
-            <div class="stage-dots" id="stageDots"></div>
+            <!-- 6 · App dock; FareScout pops up -->
+            <div class="lx-scene" data-hold="4000">
+                <div class="lx lx-dock" style="--i:0;left:10%;top:36%;width:80%">
+                    <span class="lx-ico lx-ico--cal"><small>DEC</small><b>14</b></span>
+                    <span class="lx-ico lx-ico--fs"><svg viewBox="0 0 24 24"><path d="M22 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+                    <span class="lx-ico lx-ico--map"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+                    <span class="lx-ico lx-ico--bag"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8"/></svg></span>
+                </div>
+            </div>
+
+            <!-- 7 · Destination page with a link pill and a boarding pass -->
+            <div class="lx-scene" data-hold="5600">
+                <div class="lx lx-device" style="--i:0;left:16%;top:10%;width:66%">
+                    <div class="lx-paper lx-dest"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=72" alt=""><p>Paris, France<small>Nonstop from DFW &middot; from $612</small></p></div>
+                </div>
+                <div class="lx lx-pill" style="--i:1;left:4%;top:20%">farescout.com/flights<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+                <div class="lx lx-pass" style="--i:2;left:73%;top:2%;width:21%"><b>CDG</b><small>Seat 14A</small><span><i></i><i></i><i></i></span></div>
+            </div>
         </div>
     </div>
 
-    <!-- Airline logos, sitting on the hero background -->
-    <div class="hero-logos">
-        <p class="hero-logos-label">Fares from airlines including</p>
+    <!-- Airline logos along the bottom of the hero -->
+    <div class="hero-logos lux-logos" aria-label="Airlines in results">
         <div class="logos-mask">
             <div class="logo-track">
                 <div class="logo-set">
-                    <span class="logo-slot"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="American Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="Delta Air Lines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="United Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="Alaska Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="JetBlue" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="Spirit Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="Frontier Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="Air Canada" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="British Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="Lufthansa" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="Air France" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="KLM" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="Emirates" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="Qatar Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot"><img data-code="AA" src="assets/logos/AA-w.png" alt="American Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot"><img data-code="DL" src="assets/logos/DL-w.png" alt="Delta Air Lines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot"><img data-code="UA" src="assets/logos/UA-w.png" alt="United Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot"><img data-code="AS" src="assets/logos/AS-w.png" alt="Alaska Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot"><img data-code="B6" src="assets/logos/B6-w.png" alt="JetBlue" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot"><img data-code="NK" src="assets/logos/NK-w.png" alt="Spirit Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot"><img data-code="F9" src="assets/logos/F9-w.png" alt="Frontier Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot"><img data-code="AC" src="assets/logos/AC-w.png" alt="Air Canada" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot"><img data-code="BA" src="assets/logos/BA-w.png" alt="British Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot"><img data-code="LH" src="assets/logos/LH-w.png" alt="Lufthansa" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot"><img data-code="AF" src="assets/logos/AF-w.png" alt="Air France" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot"><img data-code="KL" src="assets/logos/KL-w.png" alt="KLM" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot"><img data-code="EK" src="assets/logos/EK-w.png" alt="Emirates" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot"><img data-code="QR" src="assets/logos/QR-w.png" alt="Qatar Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
                 <div class="logo-set" aria-hidden="true">
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="assets/logos/AA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="assets/logos/DL-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="assets/logos/UA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="assets/logos/AS-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="assets/logos/B6-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="assets/logos/NK-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="assets/logos/F9-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="assets/logos/AC-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="assets/logos/BA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="assets/logos/LH-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="assets/logos/AF-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="assets/logos/KL-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="assets/logos/EK-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="assets/logos/QR-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
                 <div class="logo-set" aria-hidden="true">
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="assets/logos/AA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="assets/logos/DL-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="assets/logos/UA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="assets/logos/AS-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="assets/logos/B6-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="assets/logos/NK-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="assets/logos/F9-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="assets/logos/AC-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="assets/logos/BA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="assets/logos/LH-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="assets/logos/AF-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="assets/logos/KL-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="assets/logos/EK-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="assets/logos/QR-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
                 <div class="logo-set" aria-hidden="true">
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="assets/logos/AA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="assets/logos/DL-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="assets/logos/UA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="assets/logos/AS-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="assets/logos/B6-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="assets/logos/NK-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="assets/logos/F9-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="assets/logos/AC-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="assets/logos/BA-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="assets/logos/LH-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="assets/logos/AF-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="assets/logos/KL-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="assets/logos/EK-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="assets/logos/QR-w.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
             </div>
         </div>
@@ -4253,68 +4370,68 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
         <div class="logos-mask">
             <div class="logo-track">
                 <div class="logo-set">
-                    <span class="logo-slot"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="American Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="Delta Air Lines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="United Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="Alaska Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="JetBlue" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="Spirit Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="Frontier Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="Air Canada" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="British Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="Lufthansa" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="Air France" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="KLM" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="Emirates" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="Qatar Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot"><img data-code="AA" src="assets/logos/AA.png" alt="American Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot"><img data-code="DL" src="assets/logos/DL.png" alt="Delta Air Lines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot"><img data-code="UA" src="assets/logos/UA.png" alt="United Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot"><img data-code="AS" src="assets/logos/AS.png" alt="Alaska Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot"><img data-code="B6" src="assets/logos/B6.png" alt="JetBlue" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot"><img data-code="NK" src="assets/logos/NK.png" alt="Spirit Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot"><img data-code="F9" src="assets/logos/F9.png" alt="Frontier Airlines" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot"><img data-code="AC" src="assets/logos/AC.png" alt="Air Canada" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot"><img data-code="BA" src="assets/logos/BA.png" alt="British Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot"><img data-code="LH" src="assets/logos/LH.png" alt="Lufthansa" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot"><img data-code="AF" src="assets/logos/AF.png" alt="Air France" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot"><img data-code="KL" src="assets/logos/KL.png" alt="KLM" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot"><img data-code="EK" src="assets/logos/EK.png" alt="Emirates" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot"><img data-code="QR" src="assets/logos/QR.png" alt="Qatar Airways" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
                 <div class="logo-set" aria-hidden="true">
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="assets/logos/AA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="assets/logos/DL.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="assets/logos/UA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="assets/logos/AS.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="assets/logos/B6.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="assets/logos/NK.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="assets/logos/F9.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="assets/logos/AC.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="assets/logos/BA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="assets/logos/LH.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="assets/logos/AF.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="assets/logos/KL.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="assets/logos/EK.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="assets/logos/QR.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
                 <div class="logo-set" aria-hidden="true">
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="assets/logos/AA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="assets/logos/DL.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="assets/logos/UA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="assets/logos/AS.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="assets/logos/B6.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="assets/logos/NK.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="assets/logos/F9.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="assets/logos/AC.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="assets/logos/BA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="assets/logos/LH.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="assets/logos/AF.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="assets/logos/KL.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="assets/logos/EK.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="assets/logos/QR.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
                 <div class="logo-set" aria-hidden="true">
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/DL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/UA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AS.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/B6.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/NK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/F9.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AC.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/BA.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/LH.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/AF.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/KL.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/EK.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
-                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/QR.svg" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AA" src="assets/logos/AA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">American Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="DL" src="assets/logos/DL.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Delta Air Lines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="UA" src="assets/logos/UA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">United Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AS" src="assets/logos/AS.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Alaska Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="B6" src="assets/logos/B6.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">JetBlue</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="NK" src="assets/logos/NK.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Spirit Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="F9" src="assets/logos/F9.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Frontier Airlines</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AC" src="assets/logos/AC.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air Canada</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="BA" src="assets/logos/BA.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">British Airways</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="LH" src="assets/logos/LH.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Lufthansa</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="AF" src="assets/logos/AF.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Air France</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="KL" src="assets/logos/KL.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">KLM</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="EK" src="assets/logos/EK.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Emirates</span></span>
+                    <span class="logo-slot" aria-hidden="true"><img data-code="QR" src="assets/logos/QR.png" alt="" loading="lazy" onerror="logoFail(this)"><span class="logo-word rl-off">Qatar Airways</span></span>
                 </div>
             </div>
         </div>
@@ -4387,6 +4504,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
             <ul class="foot-legal">
                 <li><span style="color:rgba(255,255,255,0.48)">Fares provided through Ignav</span></li>
                 <li><span style="color:rgba(255,255,255,0.48)">Photos from Unsplash</span></li>
+                <li><span style="color:rgba(255,255,255,0.48)">Airport data from OurAirports, city data from GeoNames</span></li>
             </ul>
         </div>
     </div>
@@ -4465,12 +4583,12 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
    FareScout site script (shared by every page)
    ========================================================================== */
 
-/* ── Logo fallback: hosted logo → local file → airline name ────────────── */
+/* ── Logo fallback: bundled logo → hosted logo → airline name ──────────── */
 window.logoFail = function (img) {
   var code = img.getAttribute('data-code');
-  if (code && !img.getAttribute('data-local')) {
-    img.setAttribute('data-local', '1');
-    img.src = 'assets/logos/' + code + '.svg';
+  if (code && !img.getAttribute('data-alt')) {
+    img.setAttribute('data-alt', '1');
+    img.src = 'https://assets.duffel.com/img/airlines/for-light-background/full-color-lockup/' + code + '.svg';
     return;
   }
   img.style.display = 'none';
@@ -4478,171 +4596,213 @@ window.logoFail = function (img) {
   if (w) w.classList.remove('rl-off');
 };
 
-/* ── Hero video playlist ──────────────────────────────────────────────────
-   Two stacked <video> layers. One plays while the other quietly loads the
-   next clip; near the end of each clip they crossfade and swap roles. The
-   list wraps around, so the videos never stop. A clip that fails to load is
-   retried at the smaller size, then skipped. ──────────────────────────── */
+/* ── Home nav: blends into the hero, turns solid once you scroll ────────── */
 (function () {
-  var wrap = document.getElementById('heroVideos');
-  if (!wrap) return;
-  var clips = [];
-  try { clips = JSON.parse(wrap.getAttribute('data-clips')) || []; } catch (e) { clips = []; }
-  if (!clips.length) return;
-  var layers = Array.prototype.slice.call(wrap.querySelectorAll('video'));
-  var maxSeconds = parseFloat(wrap.getAttribute('data-seconds')) || 9;
-  var FADE = 1.4;
-  var small = window.matchMedia('(max-width: 760px)').matches;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var active = 0, index = 0, nextIndex = -1, switching = false, failures = 0;
-
-  layers.forEach(function (v) {
-    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = false;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  });
-
-  function srcFor(clip) { return small ? (clip.sd || clip.hd) : (clip.hd || clip.sd); }
-  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-
-  function load(v, i) {
-    var clip = clips[i];
-    v.dataset.index = i;
-    v.dataset.fallback = '';
-    v.preload = 'auto';
-    v.src = srcFor(clip);
-    v.load();
+  if (!document.querySelector('.hero--lux')) return;
+  var nav = document.querySelector('nav');
+  if (!nav) return;
+  var on = false;
+  function check() {
+    var s = window.scrollY > 12;
+    if (s !== on) { on = s; nav.classList.toggle('is-scrolled', s); }
   }
-
-  /* Error on a layer: try the other size once, then move on. */
-  layers.forEach(function (v) {
-    v.addEventListener('error', function () {
-      var clip = clips[+v.dataset.index];
-      if (clip && !v.dataset.fallback) {
-        var alt = small ? clip.hd : clip.sd;
-        if (alt && alt !== v.currentSrc) { v.dataset.fallback = '1'; v.src = alt; v.load(); return; }
-      }
-      failures++;
-      if (failures > clips.length * 2) return;        /* nothing loads: leave the sky gradient */
-      if (v === layers[active]) {                      /* the visible clip died: jump ahead */
-        index = (+v.dataset.index + 1) % clips.length;
-        load(v, index); play(v);
-      } else {                                         /* the queued clip died: queue the one after */
-        nextIndex = (+v.dataset.index + 1) % clips.length;
-        load(v, nextIndex);
-      }
-    });
-  });
-
-  function queueNext() {
-    if (clips.length < 2 || reduce) return;
-    nextIndex = (index + 1) % clips.length;
-    load(layers[1 - active], nextIndex);
-  }
-
-  function crossfade() {
-    if (switching) return;
-    var incoming = layers[1 - active], outgoing = layers[active];
-    if (incoming.readyState < 2) { queueNext(); return; }   /* not ready yet: keep playing this one */
-    switching = true;
-    incoming.currentTime = 0;
-    play(incoming);
-    incoming.classList.add('is-on');
-    outgoing.classList.remove('is-on');
-    active = 1 - active;
-    index = +incoming.dataset.index;
-    failures = 0;
-    setTimeout(function () {
-      outgoing.pause();
-      switching = false;
-      queueNext();
-    }, FADE * 1000 + 100);
-  }
-
-  /* Decide when to switch: a little before the clip ends, or at the cap. */
-  layers.forEach(function (v) {
-    v.addEventListener('timeupdate', function () {
-      if (v !== layers[active] || switching) return;
-      var end = Math.min(v.duration || maxSeconds, maxSeconds);
-      if (clips.length < 2 || reduce) {
-        if (v.duration && v.currentTime > v.duration - 0.25) { v.currentTime = 0; play(v); }
-        return;
-      }
-      if (v.currentTime >= end - FADE) crossfade();
-    });
-    v.addEventListener('ended', function () {
-      if (v !== layers[active]) return;
-      if (clips.length < 2 || reduce) { v.currentTime = 0; play(v); return; }
-      crossfade();
-      if (!switching) { v.currentTime = 0; play(v); }  /* next clip not ready: replay instead of freezing */
-    });
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    var v = layers[active];
-    if (document.hidden) v.pause(); else play(v);
-  });
-
-  load(layers[active], index);
-  layers[active].addEventListener('canplay', function () { play(layers[active]); queueNext(); }, { once: true });
-  play(layers[active]);
+  window.addEventListener('scroll', check, { passive: true });
+  check();
 })();
 
-/* ── Hero stickers: one scene at a time, clean crossfade ───────────────── */
+/* ── Hero light ribbons ───────────────────────────────────────────────────
+   Three glowing bands sweep slowly around the hero. Each is an ellipse
+   in 3D: we draw a moving slice of it, made of a white core with blue and
+   violet edges, brightest where the band turns edge on to you.            */
 (function () {
-  var stage = document.getElementById('stage');
-  if (!stage) return;
-  var scenes = Array.prototype.slice.call(stage.querySelectorAll('.sscene'));
-  var dotsWrap = document.getElementById('stageDots');
-  if (scenes.length < 2) return;
+  var c = document.getElementById('luxRibbons');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var i = 0, timer = null, busy = false, HOLD = 5200;
-
-  var dots = scenes.map(function (s, n) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', 'Show scene ' + (n + 1));
-    if (n === 0) b.className = 'is-on';
-    b.addEventListener('click', function () { go(n); restart(); });
-    dotsWrap.appendChild(b);
-    return b;
-  });
-
-  /* Decode the next scene's photos before showing it, so nothing pops in. */
-  function ready(scene) {
-    var imgs = Array.prototype.slice.call(scene.querySelectorAll('img'));
-    var jobs = imgs.map(function (img) {
-      if (img.complete && img.naturalWidth) return img.decode ? img.decode().catch(function () {}) : null;
-      return new Promise(function (res) { img.addEventListener('load', res, { once: true }); img.addEventListener('error', res, { once: true }); });
-    });
-    var timeout = new Promise(function (res) { setTimeout(res, 1800); });
-    return Promise.race([Promise.all(jobs), timeout]);
+  var W = 0, H = 0, raf = 0, visible = true, last = 0;
+  var slow = window.matchMedia('(max-width: 760px)').matches;
+  var RIBBONS = [
+    { cx: 0.64, cy: 0.50, rx: 0.30, ry: 0.60, rot: -0.55, wob: 0.25, span: 2.4, speed: 0.12, width: 46, phase: 0.4 },
+    { cx: 0.42, cy: 0.78, rx: 0.58, ry: 0.32, rot: -0.22, wob: 0.12, span: 1.8, speed: -0.08, width: 32, phase: 2.2 },
+    { cx: 0.80, cy: 0.30, rx: 0.20, ry: 0.48, rot: 0.50, wob: 0.25, span: 2.0, speed: 0.10, width: 22, phase: 4.1 }
+  ];
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, slow ? 1.25 : 1.6);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  // Stroke a run of points in short chunks so the alpha can follow the fade.
+  function line(pts, side, step, style) {
+    for (var k = 0; k < pts.length - 1; k += step) {
+      var e = Math.min(k + step, pts.length - 1), p = pts[k];
+      var a = style(p);
+      if (a <= 0.004) continue;
+      ctx.globalAlpha = Math.min(a, 1);
+      ctx.beginPath();
+      for (var i = k; i <= e; i++) {
+        var q = pts[i], x = q.x + q.nx * q.w * 0.5 * side, y = q.y + q.ny * q.w * 0.5 * side;
+        if (i === k) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function ribbon(r, t) {
+    var N = slow ? 100 : 160, scale = Math.max(0.55, Math.min(W / 1440, 1.25));
+    var rot = r.rot + Math.sin(t * 0.07 + r.phase) * r.wob;
+    var start = r.phase + t * r.speed;
+    var cx = r.cx * W, cy = r.cy * H, rx = r.rx * W, ry = r.ry * H, rw = r.width * scale;
+    var cr = Math.cos(rot), sr = Math.sin(rot);
+    var pts = [];
+    for (var i = 0; i <= N; i++) {
+      var u = i / N, th = start + u * r.span;
+      var x = rx * Math.cos(th), y = ry * Math.sin(th);
+      var tx = -rx * Math.sin(th), ty = ry * Math.cos(th);
+      var dx = tx * cr - ty * sr, dy = tx * sr + ty * cr, L = Math.sqrt(dx * dx + dy * dy) || 1;
+      var tw = Math.sin(th * 1.5 + t * 0.32 + r.phase);
+      var shine = Math.pow(1 - Math.abs(tw), 2.2);
+      pts.push({
+        x: cx + x * cr - y * sr, y: cy + x * sr + y * cr, nx: -dy / L, ny: dx / L,
+        fade: Math.pow(Math.sin(Math.PI * u), 1.5),
+        w: rw * (0.06 + 0.94 * Math.abs(tw)), tw: tw, shine: shine
+      });
+    }
+    var A = pts[0], B = pts[N];
+    function grad(rgb, peak) {
+      var g = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
+      [[0, 0], [0.18, 0.45], [0.35, 0.85], [0.5, 1], [0.65, 0.85], [0.82, 0.45], [1, 0]].forEach(function (s) {
+        g.addColorStop(s[0], 'rgba(' + rgb + ',' + (peak * s[1]).toFixed(3) + ')');
+      });
+      return g;
+    }
+    function edge(side) {
+      ctx.beginPath();
+      for (var i = 0; i <= N; i++) {
+        var q = pts[i], x = q.x + q.nx * q.w * 0.5 * side, y = q.y + q.ny * q.w * 0.5 * side;
+        if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+    }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // 1. soft glow under the band
+    edge(0); ctx.strokeStyle = grad('70,150,255', 0.08); ctx.lineWidth = rw * 2.4; ctx.stroke();
+    // 2. the band body: one smooth shape, faint and see-through
+    ctx.beginPath();
+    for (var i = 0; i <= N; i++) { var q = pts[i]; var x = q.x - q.nx * q.w * 0.5, y = q.y - q.ny * q.w * 0.5; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    for (i = N; i >= 0; i--) { q = pts[i]; ctx.lineTo(q.x + q.nx * q.w * 0.5, q.y + q.ny * q.w * 0.5); }
+    ctx.closePath(); ctx.fillStyle = grad('80,160,255', 0.2); ctx.fill();
+    // 3. bright edges with a slight color split, like light on chrome
+    ctx.lineWidth = 1.3;
+    edge(-1); ctx.strokeStyle = grad('170,225,255', 0.9); ctx.stroke();
+    edge(1); ctx.strokeStyle = grad('205,185,255', 0.6); ctx.stroke();
+    // 4. the hot highlight where the band turns edge on to you
+    for (var k = 0; k < N; k++) {
+      var p = pts[k], q2 = pts[k + 1], h = (p.shine + q2.shine) / 2;
+      var a = ((p.fade + q2.fade) / 2) * h * 0.85;
+      if (a < 0.02) continue;
+      ctx.fillStyle = 'rgba(235,246,255,' + a.toFixed(3) + ')';
+      var pw = p.w * 0.5, qw = q2.w * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(p.x - p.nx * pw, p.y - p.ny * pw); ctx.lineTo(q2.x - q2.nx * qw, q2.y - q2.ny * qw);
+      ctx.lineTo(q2.x + q2.nx * qw, q2.y + q2.ny * qw); ctx.lineTo(p.x + p.nx * pw, p.y + p.ny * pw);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#fff'; ctx.lineCap = 'butt';
+    if (!slow) { ctx.shadowColor = 'rgba(143,211,255,0.9)'; ctx.shadowBlur = 14; }
+    line(pts, 0, 4, function (p) { return p.fade * p.shine * 0.95; });
+    ctx.shadowBlur = 0;
+  }
+  function frame(ms) {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    if (slow && ms - last < 32) { raf = requestAnimationFrame(frame); return; }
+    last = ms;
+    draw(ms / 1000);
+    raf = requestAnimationFrame(frame);
+  }
+  function draw(t) {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    RIBBONS.forEach(function (r) { ribbon(r, t); });
+  }
+  function start() { if (!reduce && !raf) raf = requestAnimationFrame(frame); }
+  size();
+  if (reduce) draw(9); else start();
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (reduce) draw(9); }, 120); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(c);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+})();
 
-  function go(n) {
-    n = (n + scenes.length) % scenes.length;
-    if (n === i || busy) return;
-    busy = true;
-    var out = scenes[i], inn = scenes[n];
-    ready(inn).then(function () {
-      out.classList.remove('is-on');
-      out.classList.add('is-leaving');
-      /* Let the old stickers lift away, then bring the new ones in. */
+/* ── Hero floating screens: one scene at a time ──────────────────────────── */
+(function () {
+  var stage = document.getElementById('luxStage');
+  if (!stage) return;
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll('.lx-scene'));
+  if (!scenes.length) return;
+  var small = window.matchMedia('(max-width: 760px)').matches || (navigator.connection && navigator.connection.saveData);
+  var cur = 0, timer = 0, visible = true;
+
+  function vids(sc) { return Array.prototype.slice.call(sc.querySelectorAll('video')); }
+  function play(sc) {
+    vids(sc).forEach(function (v) {
+      if (!v.getAttribute('src')) {
+        v.src = small ? v.dataset.sd : v.dataset.hd;
+        v.addEventListener('error', function () {
+          if (v.dataset.sd && v.src.indexOf(v.dataset.sd) < 0) v.src = v.dataset.sd;
+        }, { once: true });
+      }
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  function pause(sc) { vids(sc).forEach(function (v) { v.pause(); }); }
+  function count(sc) {
+    sc.querySelectorAll('[data-from]').forEach(function (el) {
+      var a = +el.dataset.from, b = +el.dataset.to, t0 = 0, D = 1800;
+      el.textContent = '$' + a;
       setTimeout(function () {
-        inn.classList.add('is-on');
-        dots.forEach(function (d, k) { d.classList.toggle('is-on', k === n); });
-        i = n;
-      }, reduce ? 0 : 260);
-      setTimeout(function () { out.classList.remove('is-leaving'); busy = false; }, reduce ? 50 : 900);
+        requestAnimationFrame(function step(ts) {
+          if (!t0) t0 = ts;
+          var k = Math.min((ts - t0) / D, 1); k = 1 - Math.pow(1 - k, 3);
+          el.textContent = '$' + Math.round(a + (b - a) * k);
+          if (k < 1) requestAnimationFrame(step);
+        });
+      }, 700);
     });
   }
-  function start() { if (!timer) timer = setInterval(function () { go(i + 1); }, HOLD); }
-  function stop() { clearInterval(timer); timer = null; }
-  function restart() { stop(); start(); }
+  function ready(sc) {
+    var imgs = Array.prototype.slice.call(sc.querySelectorAll('img'));
+    var all = Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; }));
+    return Promise.race([all, new Promise(function (r) { setTimeout(r, 1200); })]);
+  }
+  function show(n) {
+    var prev = scenes[cur], next = scenes[n];
+    prev.classList.remove('is-on'); prev.classList.add('is-leaving');
+    setTimeout(function () { prev.classList.remove('is-leaving'); pause(prev); }, 750);
+    setTimeout(function () {
+      next.classList.add('is-on'); play(next); count(next);
+      cur = n; schedule();
+    }, 380);
+  }
+  function advance() {
+    if (!visible || document.hidden) { timer = setTimeout(advance, 700); return; }
+    var n = (cur + 1) % scenes.length;
+    ready(scenes[n]).then(function () { show(n); });
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(advance, +scenes[cur].dataset.hold || 4600); }
 
-  /* Warm every photo early so the first loop is as smooth as the rest. */
-  window.addEventListener('load', function () { scenes.forEach(function (s) { ready(s); }); });
-
-  new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }, { threshold: 0.15 }).observe(stage);
-  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  play(scenes[cur]); schedule();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible) play(scenes[cur]); else pause(scenes[cur]);
+    }).observe(stage);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) pause(scenes[cur]); else if (visible) play(scenes[cur]); });
 })();
 
 /* ── Flight search (flights.html) ──────────────────────────────────────── */
@@ -4674,9 +4834,112 @@ window.logoFail = function (img) {
     if (v === 'oneway') F('returnDate').value = '';
   }
   document.querySelectorAll('[data-trip]').forEach(function (b) { b.addEventListener('click', function () { setTrip(b.dataset.trip); }); });
-  ['origin', 'destination'].forEach(function (id) {
-    F(id).addEventListener('input', function () { this.value = this.value.replace(/[^a-z]/gi, '').toUpperCase(); });
-  });
+  /* City or airport fields: type a city, airport name or code and pick from
+     the closest airports. The chosen code goes in the hidden #origin / #destination. */
+  var places = {};
+  function placeLabel(a) { return (a.city || a.name) + ' (' + a.code + ')'; }
+  function placeWhere(a) { return [a.city, a.region || a.country].filter(Boolean).join(', '); }
+  var PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>';
+  var PLANE = '<svg viewBox="0 0 24 24"><path d="M22 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+  function placeField(key, next) {
+    var input = F(key + 'Text'), code = F(key), list = F(key + 'List');
+    var opts = [], active = -1, timer = 0, seq = 0, cache = {}, chosen = '';
+    function open(on) { list.hidden = !on; input.setAttribute('aria-expanded', on ? 'true' : 'false'); if (!on) input.removeAttribute('aria-activedescendant'); }
+    function pick(a) {
+      code.value = a.code; chosen = input.value = placeLabel(a); open(false);
+      input.classList.remove('is-bad');
+      if (next && !F(next).value) F(next).focus();
+    }
+    function mark(n) {
+      active = n;
+      opts.forEach(function (o, i) { o.el.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+      if (opts[n]) { input.setAttribute('aria-activedescendant', opts[n].el.id); opts[n].el.scrollIntoView({ block: 'nearest' }); }
+    }
+    function render(results, q) {
+      opts = []; active = -1; list.innerHTML = '';
+      if (!results.length) {
+        list.innerHTML = '<li class="pl-empty">No airports found for “' + esc(q) + '”. Try a nearby city.</li>';
+        open(true); return;
+      }
+      var n = 0;
+      function airRow(a, nested) {
+        var li = document.createElement('li');
+        li.id = key + '-opt-' + (n++); li.setAttribute('role', 'option'); li.className = 'pl-air' + (nested ? ' nested' : '');
+        li.innerHTML = '<i>' + PLANE + '</i><span class="pl-t"><b>' + esc(a.name) + '</b><small>' +
+          esc(nested && a.miles != null ? a.miles + ' mi away' : placeWhere(a)) + '</small></span><span class="pl-code">' + esc(a.code) + '</span>';
+        opts.push({ el: li, a: a }); list.appendChild(li);
+      }
+      results.forEach(function (r) {
+        if (r.kind === 'city') {
+          var li = document.createElement('li');
+          li.id = key + '-opt-' + (n++); li.setAttribute('role', 'option'); li.className = 'pl-city';
+          li.innerHTML = '<i>' + PIN + '</i><span class="pl-t"><b>' + esc(r.name) + (r.region ? ', ' + esc(r.region) : '') + '</b><small>' +
+            esc(r.region ? r.country : r.country) + ' &middot; ' + r.airports.length + ' airport' + (r.airports.length > 1 ? 's' : '') + ' nearby</small></span>';
+          opts.push({ el: li, a: r.airports[0] }); list.appendChild(li);
+          r.airports.forEach(function (a) { airRow(a, true); });
+        } else airRow(r, false);
+      });
+      open(true);
+    }
+    function lookup() {
+      var q = input.value.trim();
+      if (q.length < 2) { open(false); return; }
+      if (cache[q]) { render(cache[q], q); return; }
+      var my = ++seq;
+      fetch('/api/places?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
+        cache[q] = j.results || [];
+        if (my === seq && document.activeElement === input) render(cache[q], q);
+      }).catch(function () {});
+    }
+    input.addEventListener('input', function () {
+      if (input.value !== chosen) code.value = '';
+      clearTimeout(timer); timer = setTimeout(lookup, 110);
+    });
+    input.addEventListener('focus', function () {
+      if (!code.value && input.value.trim().length >= 2) lookup(); else if (code.value) input.select();
+      // On phones, lift the field near the top so the list has room above the keyboard.
+      if (window.innerWidth < 600) {
+        var y = input.getBoundingClientRect().top + window.scrollY - 120;
+        if (Math.abs(window.scrollY - y) > 40) window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (list.hidden) { lookup(); return; }
+        e.preventDefault();
+        if (!opts.length) return;
+        mark(e.key === 'ArrowDown' ? (active + 1) % opts.length : (active <= 0 ? opts.length - 1 : active - 1));
+      } else if (e.key === 'Enter' && !list.hidden && opts.length) {
+        e.preventDefault(); pick(opts[active >= 0 ? active : 0].a);
+      } else if (e.key === 'Escape') { open(false); }
+      else if (e.key === 'Tab' && !list.hidden && active >= 0) { pick(opts[active].a); }
+    });
+    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    list.addEventListener('click', function (e) {
+      var li = e.target.closest('[role="option"]');
+      if (!li) return;
+      var o = opts.filter(function (x) { return x.el === li; })[0];
+      if (o) pick(o.a);
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(function () { open(false); }, 120);
+      // Typed a code and left without picking: accept it if it is a real airport.
+      var t = input.value.trim().toUpperCase();
+      if (!code.value && /^[A-Z]{3}$/.test(t)) set(t);
+    });
+    function set(c, keepText) {
+      c = String(c || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+      if (!c) return;
+      code.value = c; if (!keepText) chosen = input.value = c;
+      fetch('/api/places?code=' + c).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.airport && code.value === c) { chosen = input.value = placeLabel(j.airport); input.classList.remove('is-bad'); }
+        else if (!j.airport && code.value === c) { code.value = ''; }
+      }).catch(function () {});
+    }
+    places[key] = { set: set, label: function () { return input.value; }, input: input };
+  }
+  placeField('origin', 'destinationText');
+  placeField('destination', 'departDate');
 
   function money(n, cur) {
     try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur || 'USD' }).format(n); }
@@ -4750,7 +5013,7 @@ window.logoFail = function (img) {
     if (!lastQuery) return;
     var q = quote();
     var offers = lastOffers;
-    F('rTitle').textContent = lastQuery.origin + ' to ' + lastQuery.destination;
+    F('rTitle').textContent = (lastQuery.fromLabel || lastQuery.origin) + ' to ' + (lastQuery.toLabel || lastQuery.destination);
     F('rMeta').textContent = [
       niceDate(lastQuery.departDate) + (lastQuery.returnDate ? ' to ' + niceDate(lastQuery.returnDate) : ', one way'),
       lastQuery.adults + ' traveler' + (lastQuery.adults > 1 ? 's' : ''),
@@ -4862,11 +5125,12 @@ window.logoFail = function (img) {
       cabin: F('cabin').value,
       nonstop: F('nonstop').checked,
       carryOn: F('carryOn').checked,
+      fromLabel: F('originText').value, toLabel: F('destinationText').value,
       pin: F('pin').value
     };
-    if (!/^[A-Z]{3}$/.test(q.origin)) { status('Enter a 3 letter airport code in From, like DFW.'); F('origin').focus(); return; }
-    if (!/^[A-Z]{3}$/.test(q.destination)) { status('Enter a 3 letter airport code in To, like LAX.'); F('destination').focus(); return; }
-    if (q.origin === q.destination) { status('From and To are the same airport.'); F('destination').focus(); return; }
+    if (!/^[A-Z]{3}$/.test(q.origin)) { status('Type a city or airport in From, then pick one from the list.'); F('originText').classList.add('is-bad'); F('originText').focus(); return; }
+    if (!/^[A-Z]{3}$/.test(q.destination)) { status('Type a city or airport in To, then pick one from the list.'); F('destinationText').classList.add('is-bad'); F('destinationText').focus(); return; }
+    if (q.origin === q.destination) { status('From and To are the same airport.'); F('destinationText').focus(); return; }
     if (!q.departDate) { status('Pick a departure date.'); F('departDate').focus(); return; }
     if (tripType === 'round' && !q.returnDate) { status('Pick a return date, or switch to One way.'); F('returnDate').focus(); return; }
 
@@ -4900,7 +5164,9 @@ window.logoFail = function (img) {
   try {
     var last = JSON.parse(localStorage.getItem('fs-last') || 'null');
     if (last) {
-      ['origin', 'destination', 'cabin'].forEach(function (k) { if (last[k]) F(k).value = last[k]; });
+      if (last.origin) places.origin.set(last.origin);
+      if (last.destination) places.destination.set(last.destination);
+      if (last.cabin) F('cabin').value = last.cabin;
       if (last.departDate && last.departDate >= todayStr) { F('departDate').value = last.departDate; if (last.returnDate) F('returnDate').value = last.returnDate; }
       if (last.adults) F('adults').value = String(last.adults);
       F('nonstop').checked = !!last.nonstop;
@@ -4909,8 +5175,8 @@ window.logoFail = function (img) {
     }
   } catch (x) {}
   var p = new URLSearchParams(location.search);
-  if (p.has('origin')) F('origin').value = p.get('origin').toUpperCase().slice(0, 3);
-  if (p.has('destination')) F('destination').value = p.get('destination').toUpperCase().slice(0, 3);
+  if (p.has('origin')) places.origin.set(p.get('origin'));
+  if (p.has('destination')) places.destination.set(p.get('destination'));
   if (p.has('depart')) F('departDate').value = p.get('depart');
   if (p.has('return')) { F('returnDate').value = p.get('return'); setTrip('round'); }
   else if (p.has('depart')) setTrip('oneway');
@@ -4920,7 +5186,7 @@ window.logoFail = function (img) {
   if (p.get('bags') === '1' || p.get('basic') === '0') F('carryOn').checked = true;
   if (p.has('quote')) F('quotePrice').value = p.get('quote');
   if (p.has('destination') && !p.has('depart')) {
-    setTimeout(function () { (F('origin').value ? F('departDate') : F('origin')).focus({ preventScroll: true }); }, 200);
+    setTimeout(function () { (F('origin').value ? F('departDate') : F('originText')).focus({ preventScroll: true }); }, 200);
   }
   if (p.has('origin') && p.has('destination') && p.has('depart') && F('departDate').value >= todayStr) search();
 })();
