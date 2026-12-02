@@ -8,12 +8,12 @@
     <link rel="preconnect" href="https://assets.duffel.com" crossorigin>
 
 <title>About | FareScout</title>
-<meta name="description" content="FareScout is a simple second opinion on airfare, with live fares from more than 300 airlines.">
+<meta name="description" content="FareScout is a simple second opinion on airfare, with live fares from airlines and travel sites.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0a2540">
     <meta property="og:type" content="website">
     <meta property="og:title" content="About | FareScout">
-    <meta property="og:description" content="FareScout is a simple second opinion on airfare, with live fares from more than 300 airlines.">
+    <meta property="og:description" content="FareScout is a simple second opinion on airfare, with live fares from airlines and travel sites.">
     <meta property="og:site_name" content="FareScout">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3471,6 +3471,30 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
 .ink-block #tips { padding-top: calc(var(--sec-y) * 0.6); }
 .stories-thumbs { scroll-behavior: smooth; }
 .route-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
+/* ---- Bags, tags and booking links (Ignav) -------------------------------- */
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.tags .tag { margin-top: 0; }
+.tag.ok { background: #e5f6ee; color: #0f7a52; }
+.fare-price small { display: block; font-size: 12px; color: var(--muted-l); margin-top: 2px; }
+.btn-book { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 40px; padding: 9px 20px; border-radius: 999px; border: 0; background: var(--ink, #0a2540); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.btn-book:hover { background: #1d6fb8; }
+.btn-book:active { transform: scale(.97); }
+.btn-book[aria-expanded="true"] { background: var(--paper-3); color: var(--ink, #0a2540); }
+@media (max-width: 799px) { .fare-price { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .fare-price b { margin-right: auto; } .btn-book { margin-top: 0; } }
+.book-panel { grid-column: 1 / -1; border-top: 1px solid var(--line-l); padding-top: 14px; }
+.book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 800px) { .book-list { grid-template-columns: repeat(2, 1fr); } }
+.book-list a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); border: 1px solid transparent; color: var(--ink, #0a2540); transition: border-color .2s ease, background .2s ease; }
+.book-list a:hover { border-color: #9cc9ee; background: #fff; }
+.bk-name { flex: 1; min-width: 0; }
+.bk-name b { display: block; font-size: 14.5px; }
+.bk-name span { display: block; font-size: 12px; color: var(--muted-l); margin-top: 2px; }
+.bk-price { font-weight: 800; font-size: 15px; }
+.bk-go { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: #1d6fb8; }
+.bk-go svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.book-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted-l); }
+.book-panel > .book-note:first-child { margin-top: 0; }
 </style>
 </head>
 <body class="page-about">
@@ -3483,7 +3507,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
 
 <!-- ═══════════════ ANNOUNCEMENT ═══════════════ -->
 <div class="ann">
-    Live fares from 300+ airlines, taxes included.
+    Live fares from airlines and travel sites, taxes included.
     <a href="flights.html">Search flights</a>
 </div>
 
@@ -3504,7 +3528,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
                     <div class="mega-grid">
                         <div>
                             <h5>Search</h5>
-                            <a href="flights.html">Search flights<span>Live fares from 300+ airlines</span></a>
+                            <a href="flights.html">Search flights<span>Live fares, taxes included</span></a>
                             <a href="flights.html#routes">Popular routes<span>New York, Chicago, Los Angeles and more</span></a>
                         </div>
                         <div>
@@ -3583,7 +3607,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
             <div class="drawer-sub">
                 <div class="drawer-sub-in">
                     <p class="drawer-group">Search</p>
-                    <a href="flights.html"><strong>Search flights</strong><small>Live fares from 300+ airlines</small></a>
+                    <a href="flights.html"><strong>Search flights</strong><small>Live fares, taxes included</small></a>
                     <a href="flights.html#routes"><strong>Popular routes</strong><small>New York, Chicago, Los Angeles</small></a>
                     <p class="drawer-group">Airlines</p>
                     <a href="airlines.html"><strong>Airlines we search</strong><small>Who is included and who is not</small></a>
@@ -3613,7 +3637,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
             <a href="travel-tips.html">Travel tips</a>
             <a href="help.html">Help center</a>
         </div>
-        <span class="drawer-call">Live fares from 300+ airlines</span>
+        <span class="drawer-call">Live fares, taxes included</span>
     </div>
 </div>
 <header class="phero" id="top">
@@ -3632,7 +3656,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
             <span class="eyebrow">Why we built it</span>
             <h2 class="h-lg">Prices should be easy to check</h2>
             <p class="lede" style="margin-top:14px">The same flight can cost different amounts depending on where you look. Travel sites, agents and company booking tools all see different fares. Checking them one by one takes time most people do not have.</p>
-            <p class="lede" style="margin-top:14px">FareScout pulls live fares from more than 300 airlines into one list, then tells you plainly whether the price you were given is a good one.</p>
+            <p class="lede" style="margin-top:14px">FareScout pulls live fares from airlines and travel sites into one list, then tells you plainly whether the price you were given is a good one.</p>
         </div>
         <div class="split-photo"><img src="https://images.unsplash.com/photo-1650113794972-56031832c0db?auto=format&fit=crop&w=1200&q=72" alt="Traveler looking at an airplane through an airport window" loading="lazy"></div>
     </div>
@@ -3657,8 +3681,8 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
         <div class="split-photo"><img src="https://images.unsplash.com/photo-1606768666853-403c90a981ad?auto=format&fit=crop&w=1200&q=72" alt="Airplane in flight" loading="lazy"></div>
         <div>
             <span class="eyebrow">Where fares come from</span>
-            <h2 class="h-lg">Powered by Duffel</h2>
-            <p class="lede" style="margin-top:14px">Fares come from Duffel, a flight platform that connects to more than 300 airlines, including direct airline connections. Southwest sells on its own site, so we link to it from every search.</p>
+            <h2 class="h-lg">Live fares, straight to the seller</h2>
+            <p class="lede" style="margin-top:14px">Fares come live from Ignav, a flight price service that checks airlines and travel sites. When you find a fare you like, the Book button shows exactly where to buy it.</p>
             <a class="btn btn--dark" href="airlines.html">See the airlines</a>
         </div>
     </div>
@@ -3728,7 +3752,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
                 <span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#i-plane"/></svg></span>
             </div>
             <ul class="foot-legal">
-                <li><span style="color:rgba(255,255,255,0.48)">Fares provided through Duffel</span></li>
+                <li><span style="color:rgba(255,255,255,0.48)">Fares provided through Ignav</span></li>
                 <li><span style="color:rgba(255,255,255,0.48)">Photos from Unsplash</span></li>
             </ul>
         </div>
@@ -3808,7 +3832,7 @@ html { scroll-padding-top: calc(var(--ann-h) + var(--nav-h) + 12px); }
    FareScout site script (shared by every page)
    ========================================================================== */
 
-/* ── Logo fallback: Duffel logo → local file → airline name ────────────── */
+/* ── Logo fallback: hosted logo → local file → airline name ────────────── */
 window.logoFail = function (img) {
   var code = img.getAttribute('data-code');
   if (code && !img.getAttribute('data-local')) {
@@ -3995,6 +4019,7 @@ window.logoFail = function (img) {
   var F = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lastOffers = [], lastQuery = null, showAll = false, tripType = 'round';
+  var books = {}; // booking links per fare id: { state: 'loading'|'done'|'error', links, error }
   var SYM = 'https://assets.duffel.com/img/airlines/for-light-background/full-color-logo/';
 
   function esc(s) {
@@ -4039,7 +4064,7 @@ window.logoFail = function (img) {
     var p = d.split('-');
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   }
-  function isBasic(o) { return o.slices.some(function (s) { return /basic|light|saver/i.test(s.fareBrand || ''); }); }
+  function noCarryOn(o) { return !!(o.bags && o.bags.carry_on === 0); }
   function quote() { var v = parseFloat(F('rQuote').value); return isNaN(v) || v <= 0 ? null : v; }
 
   function legHTML(s) {
@@ -4053,21 +4078,56 @@ window.logoFail = function (img) {
   var ICON_X = '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>';
   var ICON_I = '<svg viewBox="0 0 24 24"><path d="M12 8v.01M11 12h1v5h1"/></svg>';
 
+  var EXT = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  function bookHTML(bk) {
+    if (bk.state === 'loading') return '<div class="book-panel"><p class="book-note">Looking up where to buy this fare…</p></div>';
+    if (bk.state === 'error') return '<div class="book-panel"><p class="book-note">' + esc(bk.error) + '</p></div>';
+    if (!bk.links.length) return '<div class="book-panel"><p class="book-note">No direct booking link for this one. Use the Google Flights or Kayak links below to find it.</p></div>';
+    return '<div class="book-panel"><ul class="book-list">' + bk.links.map(function (l) {
+      var bits = [l.type === 'airline' ? 'Airline' : 'Travel site'];
+      if (l.fare) bits.push(l.fare);
+      if (l.covers) bits.push(l.covers === 'outbound' ? 'Outbound flight only' : 'Return flight only');
+      if (!l.exact) bits.push('Opens a search page');
+      return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener nofollow">' +
+        '<span class="bk-name"><b>' + esc(l.provider) + '</b><span>' + esc(bits.join(' · ')) + '</span></span>' +
+        (l.price != null ? '<span class="bk-price">' + esc(money(l.price, l.currency)) + '</span>' : '') +
+        '<span class="bk-go">Go ' + EXT + '</span></a></li>';
+    }).join('') + '</ul><p class="book-note">Check the final price, bags and fare rules on the seller\'s page before you pay. FareScout does not sell tickets.</p></div>';
+  }
+  async function loadBook(id) {
+    if (books[id]) { delete books[id]; render(); return; }
+    books[id] = { state: 'loading' }; render();
+    try {
+      var r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, pin: F('pin').value, origin: lastQuery.origin, destination: lastQuery.destination }) });
+      var j = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error(j.error || 'Could not load booking links.');
+      books[id] = { state: 'done', links: j.links || [] };
+    } catch (ex) {
+      books[id] = { state: 'error', error: ex.message || 'Could not load booking links.' };
+    }
+    render();
+  }
+  F('fares').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-book]');
+    if (b) loadBook(b.getAttribute('data-book'));
+  });
+
   function render() {
     if (!lastQuery) return;
     var q = quote();
-    var offers = lastOffers.filter(function (o) { return !(F('rHideBasic').checked && isBasic(o)); });
+    var offers = lastOffers;
     F('rTitle').textContent = lastQuery.origin + ' to ' + lastQuery.destination;
     F('rMeta').textContent = [
       niceDate(lastQuery.departDate) + (lastQuery.returnDate ? ' to ' + niceDate(lastQuery.returnDate) : ', one way'),
       lastQuery.adults + ' traveler' + (lastQuery.adults > 1 ? 's' : ''),
       F('cabin').options[F('cabin').selectedIndex].text
-    ].join(' · ');
+    ].concat(lastQuery.carryOn ? ['Carry on bag included in prices'] : []).join(' · ');
 
     var v = F('verdict');
     if (!offers.length) {
       v.className = 'verdict neutral';
-      v.innerHTML = '<span class="v-ico">' + ICON_I + '</span><div><strong>No fares found</strong><p>Try other dates, allow connections, or include basic economy.</p></div>';
+      v.innerHTML = '<span class="v-ico">' + ICON_I + '</span><div><strong>No fares found</strong><p>Try other dates or allow connections.</p></div>';
     } else {
       var best = offers[0];
       if (q) {
@@ -4098,16 +4158,27 @@ window.logoFail = function (img) {
           : d < -0.5 ? '<span class="delta more">' + esc(money(-d)) + ' more</span>'
           : '<span class="delta same">Same price</span>';
       }
-      var brands = o.slices.map(function (s) { return s.fareBrand; }).filter(Boolean).filter(function (b, k, a) { return a.indexOf(b) === k; }).join(' / ');
+      var tags = [];
+      if (o.mixed) tags.push('<span class="tag">Mixed airlines</span>');
+      if (noCarryOn(o)) tags.push('<span class="tag basic">No carry on bag</span>');
+      else if (o.bags && o.bags.carry_on > 0) tags.push('<span class="tag ok">Carry on included</span>');
+      if (o.bags && o.bags.checked > 0) tags.push('<span class="tag ok">' + o.bags.checked + ' checked bag' + (o.bags.checked > 1 ? 's' : '') + '</span>');
+      if (o.bagFees === 'estimated') tags.push('<span class="tag">Bag fee estimated</span>');
+      if (o.verified === false) tags.push('<span class="tag basic">Price not confirmed</span>');
       var flights = o.slices.map(function (s) { return (s.flights || []).join(', '); }).join(' · ');
       var logo = o.logo || (o.airlineCode ? SYM + o.airlineCode + '.svg' : '');
       var badge = logo ? '<img src="' + esc(logo) + '" alt="" onerror="this.replaceWith(document.createTextNode(\'' + esc(o.airlineCode || '') + '\'))">' : esc(o.airlineCode || '');
-      return '<article class="fare' + (q && o.price < q - 0.5 ? ' cheaper' : '') + '">' +
+      var bk = books[o.id];
+      return '<article class="fare' + (q && o.price < q - 0.5 ? ' cheaper' : '') + '" data-id="' + esc(o.id) + '">' +
         '<div class="fare-air"><span class="air-badge">' + badge + '</span><div><strong>' + esc(o.airline || o.airlineCode) + '</strong>' +
-        (brands ? '<span class="tag' + (isBasic(o) ? ' basic' : '') + '">' + esc(brands) + '</span>' : '') +
+        (tags.length ? '<span class="tags">' + tags.join('') + '</span>' : '') +
         '<span class="fl">' + esc(flights) + '</span></div></div>' +
         '<div class="legs">' + o.slices.map(legHTML).join('') + '</div>' +
-        '<div class="fare-price"><b>' + esc(money(o.price, o.currency)) + '</b>' + delta + '</div></article>';
+        '<div class="fare-price"><b>' + esc(money(o.price, o.currency)) + '</b>' +
+        (lastQuery.adults > 1 ? '<small>total for ' + lastQuery.adults + '</small>' : '') + delta +
+        '<button type="button" class="btn-book" data-book="' + esc(o.id) + '" aria-expanded="' + (bk ? 'true' : 'false') + '">' +
+        (bk && bk.state === 'loading' ? 'Finding sellers…' : bk ? 'Hide options' : 'Book') + '</button></div>' +
+        (bk ? bookHTML(bk) : '') + '</article>';
     }).join('');
 
     F('rMore').innerHTML = (!showAll && offers.length > 10) ? '<button type="button" class="btn btn--dark" id="showAllBtn">Show all ' + offers.length + ' fares</button>' : '';
@@ -4118,7 +4189,7 @@ window.logoFail = function (img) {
     var k = 'https://www.kayak.com/flights/' + lq.origin + '-' + lq.destination + '/' + lq.departDate + (rt ? '/' + lq.returnDate : '') + '/' + lq.adults + 'adults?sort=price_a';
     var sw = 'https://www.southwest.com/air/booking/select.html?originationAirportCode=' + lq.origin + '&destinationAirportCode=' + lq.destination +
       '&departureDate=' + lq.departDate + (rt ? '&returnDate=' + lq.returnDate : '') + '&tripType=' + (rt ? 'roundtrip' : 'oneway') + '&adultPassengersCount=' + lq.adults;
-    var ext = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+    var ext = EXT;
     F('rLinks').innerHTML = '<span>Double check the same trip on</span>' +
       '<a href="' + esc(sw) + '" target="_blank" rel="noopener">Southwest ' + ext + '</a>' +
       '<a href="' + esc(g) + '" target="_blank" rel="noopener">Google Flights ' + ext + '</a>' +
@@ -4128,8 +4199,9 @@ window.logoFail = function (img) {
 
   F('rQuote').addEventListener('input', function () { F('quotePrice').value = this.value; render(); syncUrl(); });
   F('quotePrice').addEventListener('input', function () { F('rQuote').value = this.value; });
-  F('rHideBasic').addEventListener('change', function () { F('hideBasic').checked = this.checked; render(); syncUrl(); });
-  F('hideBasic').addEventListener('change', function () { F('rHideBasic').checked = this.checked; });
+  /* Bags change the price itself, so flipping it on the results runs the search again. */
+  F('rCarryOn').addEventListener('change', function () { F('carryOn').checked = this.checked; search(); });
+  F('carryOn').addEventListener('change', function () { F('rCarryOn').checked = this.checked; });
 
   function status(msg) { var s = F('formStatus'); s.textContent = msg || ''; s.hidden = !msg; }
 
@@ -4141,7 +4213,7 @@ window.logoFail = function (img) {
     p.set('depart', lastQuery.departDate); if (lastQuery.returnDate) p.set('return', lastQuery.returnDate);
     p.set('adults', lastQuery.adults); p.set('cabin', lastQuery.cabin);
     if (lastQuery.nonstop) p.set('nonstop', '1');
-    if (F('hideBasic').checked) p.set('basic', '0');
+    if (lastQuery.carryOn) p.set('bags', '1');
     if (quote()) p.set('quote', quote());
     history.replaceState(null, '', location.pathname + '?' + p.toString());
   }
@@ -4156,6 +4228,7 @@ window.logoFail = function (img) {
       adults: +F('adults').value,
       cabin: F('cabin').value,
       nonstop: F('nonstop').checked,
+      carryOn: F('carryOn').checked,
       pin: F('pin').value
     };
     if (!/^[A-Z]{3}$/.test(q.origin)) { status('Enter a 3 letter airport code in From, like DFW.'); F('origin').focus(); return; }
@@ -4165,14 +4238,14 @@ window.logoFail = function (img) {
     if (tripType === 'round' && !q.returnDate) { status('Pick a return date, or switch to One way.'); F('returnDate').focus(); return; }
 
     var btn = F('goBtn'), label = btn.querySelector('span');
-    btn.disabled = true; label.textContent = 'Searching airlines…';
+    btn.disabled = true; F('rCarryOn').disabled = true; label.textContent = 'Searching airlines…';
     try {
       var r = await fetch('/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok) throw new Error(j.error || 'Search failed. Please try again.');
-      lastOffers = j.offers || []; lastQuery = q; showAll = false;
+      lastOffers = j.offers || []; lastQuery = q; showAll = false; books = {};
       F('rQuote').value = F('quotePrice').value;
-      F('rHideBasic').checked = F('hideBasic').checked;
+      F('rCarryOn').checked = q.carryOn;
       F('formDemo').hidden = !j.demo;
       render(); syncUrl();
       setTimeout(function () { F('results').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 30);
@@ -4180,7 +4253,7 @@ window.logoFail = function (img) {
     } catch (ex) {
       status(ex.message || 'Search failed.');
     } finally {
-      btn.disabled = false; label.textContent = 'Search flights';
+      btn.disabled = false; F('rCarryOn').disabled = false; label.textContent = 'Search flights';
     }
   }
   form.addEventListener('submit', function (e) { e.preventDefault(); search(); });
@@ -4198,6 +4271,7 @@ window.logoFail = function (img) {
       if (last.departDate && last.departDate >= todayStr) { F('departDate').value = last.departDate; if (last.returnDate) F('returnDate').value = last.returnDate; }
       if (last.adults) F('adults').value = String(last.adults);
       F('nonstop').checked = !!last.nonstop;
+      F('carryOn').checked = !!last.carryOn;
       setTrip(last.trip === 'oneway' ? 'oneway' : 'round');
     }
   } catch (x) {}
@@ -4210,7 +4284,7 @@ window.logoFail = function (img) {
   if (p.has('adults')) F('adults').value = p.get('adults');
   if (p.has('cabin')) F('cabin').value = p.get('cabin');
   if (p.get('nonstop') === '1') F('nonstop').checked = true;
-  if (p.get('basic') === '0') F('hideBasic').checked = true;
+  if (p.get('bags') === '1' || p.get('basic') === '0') F('carryOn').checked = true;
   if (p.has('quote')) F('quotePrice').value = p.get('quote');
   if (p.has('destination') && !p.has('depart')) {
     setTimeout(function () { (F('origin').value ? F('departDate') : F('origin')).focus({ preventScroll: true }); }, 200);
@@ -4292,10 +4366,10 @@ document.addEventListener('click', function (e) {
   function reply(text, delay) { typing(true); setTimeout(function () { typing(false); add('bot', text); }, delay || 700); }
   var answers = {
     how: "Here is how it works:\nGo to Search flights\nEnter your airports, dates and travelers\nOptionally add a price you were quoted\n\nYou get every fare sorted by price, plus a clear Yes or No if you added a quote.",
-    airlines: "Fares come live from Duffel, which connects to more than 300 airlines.\n\nSouthwest is not included, so your results have a one click link to check Southwest too.",
-    basic: "Basic economy is usually cheapest but can skip seat choice, carry on bags and changes.\n\nTick Hide basic economy if you want to compare only regular fares.",
+    airlines: "Fares come live from major and low cost airlines, plus travel sites that sell the same flights.\n\nEvery results page also has one click links to check Southwest, Google Flights and Kayak.",
+    basic: "Basic economy is usually cheapest but can skip seat choice, carry on bags and changes.\n\nTick Include a carry on bag and prices will add the bag fee, so a cheap fare without one doesn't look better than it is.",
     why: "The same flight can cost different amounts on different sites.\n\nMany sellers use airline booking networks where prices can be higher, and some airlines keep their best fares for direct connections.",
-    book: "FareScout only compares prices. It does not sell tickets.\n\nWhen you find a fare you like, book it with the airline or the site you trust."
+    book: "FareScout compares prices. It does not sell tickets.\n\nPress Book on any fare to see the airline and travel sites selling it, then buy it there."
   };
   var routes = [
     [/\b(how|work|use|start|search)\b/i, 'how'],

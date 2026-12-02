@@ -1,16 +1,20 @@
-// Flight Price Checker
-// Tiny server: serves the page and forwards searches to the Duffel API
-// so your API key never reaches the browser. No npm install needed (Node 18+).
+// FareScout
+// Tiny server: serves the site and forwards searches to the Ignav flight
+// prices API so your API key never reaches the browser. No npm install needed (Node 18+).
 
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
 const PORT = process.env.PORT || 3000;
-const DUFFEL_KEY = process.env.DUFFEL_API_KEY || "";
-const DUFFEL_BASE = process.env.DUFFEL_BASE || "https://api.duffel.com";
+const IGNAV_KEY = process.env.IGNAV_API_KEY || "";
+const IGNAV_BASE = process.env.IGNAV_BASE || "https://ignav.com/api";
+const MARKET = (process.env.IGNAV_MARKET || "US").toUpperCase();
+// Include fares sold by travel sites (OTAs), not only airlines. Usually cheaper.
+const THIRD_PARTY = process.env.IGNAV_THIRD_PARTY !== "false";
 const APP_PIN = process.env.APP_PIN || ""; // optional: require a PIN to search
-const DEMO = !DUFFEL_KEY;
+const CACHE_MINUTES = Number(process.env.CACHE_MINUTES || 10); // repeat searches are free for this long
+const DEMO = !IGNAV_KEY;
 
 const PUBLIC_DIR = path.join(__dirname, "public");
 
@@ -47,122 +51,237 @@ function validate(q) {
   q.adults = Math.min(Math.max(parseInt(q.adults, 10) || 1, 1), 9);
   if (!CABINS.includes(q.cabin)) q.cabin = "economy";
   q.nonstop = !!q.nonstop;
+  q.carryOn = !!q.carryOn;
   return errors;
 }
 
-// Turn a Duffel offer into the small shape the page needs.
-function simplify(offer) {
+// Small in-memory cache so the same search (or a page refresh) doesn't
+// spend another API request. Cleared on restart.
+const cache = new Map();
+function cacheGet(key) {
+  const hit = cache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.at > CACHE_MINUTES * 60000) { cache.delete(key); return null; }
+  return hit.value;
+}
+function cacheSet(key, value) {
+  cache.set(key, { at: Date.now(), value });
+  if (cache.size > 500) cache.delete(cache.keys().next().value);
+}
+
+async function ignav(pathname, body) {
+  let r;
+  try {
+    r = await fetch(`${IGNAV_BASE}${pathname}`, {
+      method: "POST",
+      headers: { "X-Api-Key": IGNAV_KEY, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(60000),
+    });
+  } catch (e) {
+    const err = new Error(e.name === "TimeoutError" ? "The fare search took too long. Please try again." : "Could not reach the fare service.");
+    err.status = 504;
+    throw err;
+  }
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const detail = json.error || {};
+    const err = new Error(detail.message || `Ignav returned ${r.status}`);
+    err.status = r.status;
+    err.code = detail.code;
+    throw err;
+  }
+  return json;
+}
+
+const minsToIso = (m) => (m == null ? null : `PT${Math.floor(m / 60)}H${m % 60}M`);
+
+// Turn one Ignav leg (outbound or inbound) into the shape the page draws.
+function legToSlice(leg) {
+  const segs = (leg && leg.segments) || [];
+  const first = segs[0] || {};
+  const last = segs[segs.length - 1] || {};
   return {
-    id: offer.id,
-    price: Number(offer.total_amount),
-    currency: offer.total_currency,
-    airline: offer.owner && offer.owner.name,
-    airlineCode: offer.owner && offer.owner.iata_code,
-    logo: (offer.owner && (offer.owner.logo_symbol_url || offer.owner.logo_lockup_url)) || null,
-    slices: (offer.slices || []).map((s) => {
-      const segs = s.segments || [];
-      const first = segs[0] || {};
-      const last = segs[segs.length - 1] || {};
-      return {
-        from: s.origin && s.origin.iata_code,
-        to: s.destination && s.destination.iata_code,
-        departAt: first.departing_at,
-        arriveAt: last.arriving_at,
-        duration: s.duration,
-        stops: Math.max(segs.length - 1, 0),
-        via: segs.slice(0, -1).map((g) => g.destination && g.destination.iata_code),
-        flights: segs.map(
-          (g) => `${(g.marketing_carrier && g.marketing_carrier.iata_code) || ""}${g.marketing_carrier_flight_number || ""}`
-        ),
-        fareBrand: s.fare_brand_name || null,
-      };
-    }),
+    from: first.departure_airport,
+    to: last.arrival_airport,
+    departAt: first.departure_time_local,
+    arriveAt: last.arrival_time_local,
+    duration: minsToIso(leg && leg.duration_minutes),
+    stops: Math.max(segs.length - 1, 0),
+    via: segs.slice(0, -1).map((g) => g.arrival_airport),
+    flights: segs.map((g) => `${g.marketing_carrier_code || ""}${g.flight_number || ""}`),
+    carrier: (leg && leg.carrier) || first.operating_carrier_name || null,
+    fareBrand: null,
   };
 }
 
-async function searchDuffel(q) {
-  const slices = [{ origin: q.origin, destination: q.destination, departure_date: q.departDate }];
-  if (q.returnDate) slices.push({ origin: q.destination, destination: q.origin, departure_date: q.returnDate });
-
-  const body = {
-    data: {
-      slices,
-      passengers: Array.from({ length: q.adults }, () => ({ type: "adult" })),
-      cabin_class: q.cabin,
-      ...(q.nonstop ? { max_connections: 0 } : {}),
-    },
+function simplify(it) {
+  const slices = [legToSlice(it.outbound)];
+  if (it.inbound) slices.push(legToSlice(it.inbound));
+  const names = slices.map((s) => s.carrier).filter(Boolean).filter((n, i, a) => a.indexOf(n) === i);
+  const firstSeg = (it.outbound && it.outbound.segments && it.outbound.segments[0]) || {};
+  return {
+    id: it.ignav_id,
+    price: Number(it.price && it.price.amount),
+    currency: (it.price && it.price.currency) || "USD",
+    verified: !it.price || it.price.status !== "unverified",
+    airline: names.join(" + ") || firstSeg.marketing_carrier_code || "Airline",
+    airlineCode: firstSeg.marketing_carrier_code || null,
+    mixed: !!it.has_mixed_carriers,
+    bags: it.bags || null, // { carry_on, checked } included per traveler, when known
+    bagFees: (it.baggage_pricing && it.baggage_pricing.status) || null,
+    slices,
   };
+}
 
-  const r = await fetch(`${DUFFEL_BASE}/air/offer_requests?return_offers=true&supplier_timeout=20000`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${DUFFEL_KEY}`,
-      "Duffel-Version": "v2",
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(body),
-  });
+async function searchIgnav(q) {
+  const body = {
+    origin: q.origin,
+    destination: q.destination,
+    departure_date: q.departDate,
+    adults: q.adults,
+    cabin_class: q.cabin,
+    market: MARKET,
+    allow_third_party: THIRD_PARTY,
+  };
+  if (q.returnDate) body.return_date = q.returnDate;
+  if (q.nonstop) body.max_stops = 0;
+  if (q.carryOn) body.carry_on_bags = q.adults; // price in one carry on per traveler
 
-  const json = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const msg = (json.errors && json.errors.map((e) => e.message).join(" ")) || `Duffel returned ${r.status}`;
-    const err = new Error(msg);
-    err.status = r.status;
-    throw err;
-  }
-  const offers = ((json.data && json.data.offers) || []).map(simplify);
+  const key = JSON.stringify(body);
+  const cached = cacheGet(key);
+  if (cached) return cached;
+
+  const json = await ignav(q.returnDate ? "/fares/round-trip" : "/fares/one-way", body);
+  const offers = (json.itineraries || [])
+    .map(simplify)
+    .filter((o) => o.id && o.price > 0);
   offers.sort((a, b) => a.price - b.price);
+  cacheSet(key, offers);
   return offers;
+}
+
+// Booking links for one result: airline and travel site pages to buy it on.
+async function bookingLinks(id) {
+  const key = "book:" + id;
+  const cached = cacheGet(key);
+  if (cached) return cached;
+  let json;
+  try {
+    json = await ignav("/fares/booking-links", { ignav_id: id });
+  } catch (e) {
+    if (e.status === 404) return []; // no links for this one; Ignav doesn't charge for it
+    throw e;
+  }
+  const out = [];
+  const seen = new Set();
+  for (const opt of json.booking_options || []) {
+    const legs = Array.isArray(opt.legs) ? opt.legs : [];
+    for (const l of opt.links || []) {
+      if (!/^https?:\/\//i.test(l.url || "") || seen.has(l.url)) continue;
+      seen.add(l.url);
+      out.push({
+        provider: l.provider_name,
+        type: l.provider_type || null, // airline | third_party
+        exact: l.specificity === "exact_flight",
+        fare: l.fare_name || null,
+        price: l.price ? Number(l.price.amount) : null,
+        currency: (l.price && l.price.currency) || null,
+        covers: legs.length === 1 ? legs[0] : null, // "outbound" or "inbound" when a link only buys one direction
+        url: l.url,
+      });
+    }
+  }
+  out.sort((a, b) => (a.price == null) - (b.price == null) || (a.price || 0) - (b.price || 0));
+  cacheSet(key, out);
+  return out;
+}
+
+function friendlyError(e) {
+  if (e.status === 401 || e.status === 403) return { status: 500, error: "The server's Ignav API key was rejected. Check IGNAV_API_KEY in your settings." };
+  if (e.status === 402) return { status: 503, error: "The fare service account is out of credits. Add credits in your Ignav dashboard." };
+  if (e.status === 429) return { status: 503, error: "Too many searches at once. Wait a few seconds and try again." };
+  if (e.status === 400) return { status: 400, error: e.message };
+  return { status: e.status === 504 ? 504 : 502, error: `Search failed: ${e.message}` };
 }
 
 // Sample results so you can see the page work before you have a key.
 function demoOffers(q) {
   const pad = (n) => String(n).padStart(2, "0");
-  const t = (h, m) => `${q.departDate}T${pad(h)}:${pad(m)}:00`;
-  const mk = (airline, code, price, dep, arr, stops, brand, via) => ({
-    id: `demo_${code}_${price}`,
-    price,
-    currency: "USD",
-    airline,
-    airlineCode: code,
-    slices: [
-      {
-        from: q.origin, to: q.destination, departAt: dep, arriveAt: arr,
-        duration: null, stops, via: via ? [via] : [], flights: [`${code}${100 + Math.round(price) % 900}`], fareBrand: brand,
-      },
-    ],
+  const at = (d, h, m) => `${d}T${pad(h)}:${pad(m)}:00`;
+  const leg = (code, name, d, from, to, dh, dm, ah, am, stops, via) => ({
+    from, to, departAt: at(d, dh, dm), arriveAt: at(d, ah, am),
+    duration: null, stops, via: via ? [via] : [], flights: [`${code}${100 + ((dh * 37 + dm) % 900)}`], carrier: name, fareBrand: null,
   });
+  const mk = (name, code, price, dh, dm, ah, am, stops, via, carryOn) => {
+    const slices = [leg(code, name, q.departDate, q.origin, q.destination, dh, dm, ah, am, stops, via)];
+    if (q.returnDate) slices.push(leg(code, name, q.returnDate, q.destination, q.origin, (dh + 9) % 24, dm, (ah + 9) % 24, am, stops, via));
+    const legs = slices.length;
+    const bagFee = q.carryOn && carryOn === 0 ? 35 * legs : 0;
+    return {
+      id: `demo_${code}_${dh}${dm}`,
+      price: Math.round((price * (legs === 2 ? 1.8 : 1) + bagFee) * q.adults * 100) / 100,
+      currency: "USD", verified: true, airline: name, airlineCode: code, mixed: false,
+      bags: { carry_on: carryOn, checked: 0 }, bagFees: bagFee ? "estimated" : null, slices,
+    };
+  };
+  const list = [
+    mk("Spirit Airlines", "NK", 142.4, 6, 5, 7, 40, 0, null, 0),
+    mk("American Airlines", "AA", 188.9, 7, 15, 8, 55, 0, null, 1),
+    mk("Delta Air Lines", "DL", 231.3, 9, 30, 13, 50, 1, "ATL", 1),
+    mk("American Airlines", "AA", 246.9, 12, 0, 13, 40, 0, null, 1),
+    mk("United Airlines", "UA", 259.0, 14, 20, 18, 5, 1, "DEN", 1),
+    mk("Alaska Airlines", "AS", 301.6, 17, 45, 19, 20, 0, null, 1),
+  ];
+  return list.filter((o) => !q.nonstop || o.slices.every((s) => s.stops === 0)).sort((a, b) => a.price - b.price);
+}
+
+function demoLinks(q) {
+  const o = String(q.origin || "").toUpperCase(), d = String(q.destination || "").toUpperCase();
   return [
-    mk("Spirit Airlines", "NK", 142.4, t(6, 5), t(7, 40), 0, "Spirit Basic", null),
-    mk("American Airlines", "AA", 188.9, t(7, 15), t(8, 55), 0, "Basic Economy", null),
-    mk("Delta Air Lines", "DL", 231.3, t(9, 30), t(13, 50), 1, "Main Cabin", "ATL"),
-    mk("American Airlines", "AA", 246.9, t(12, 0), t(13, 40), 0, "Main Cabin", null),
-    mk("United Airlines", "UA", 259.0, t(14, 20), t(18, 5), 1, "Economy", "DEN"),
-    mk("Alaska Airlines", "AS", 301.6, t(17, 45), t(19, 20), 0, "Main", null),
-  ].map((o) => ({ ...o, price: Math.round(o.price * q.adults * 100) / 100 }));
+    { provider: "Google Flights", type: "third_party", exact: false, fare: null, price: null, currency: null, covers: null,
+      url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${o} to ${d}`)}` },
+    { provider: "Kayak", type: "third_party", exact: false, fare: null, price: null, currency: null, covers: null,
+      url: `https://www.kayak.com/flights/${o}-${d}` },
+  ];
+}
+
+async function readJson(req) {
+  try { return JSON.parse(await readBody(req)); } catch { return null; }
 }
 
 async function handleSearch(req, res) {
-  let q;
-  try {
-    q = JSON.parse(await readBody(req));
-  } catch {
-    return send(res, 400, { error: "Bad request." });
-  }
+  const q = await readJson(req);
+  if (!q) return send(res, 400, { error: "Bad request." });
   if (APP_PIN && q.pin !== APP_PIN) return send(res, 401, { error: "Wrong PIN." });
 
   const errors = validate(q);
   if (errors.length) return send(res, 400, { error: errors.join(" ") });
 
   try {
-    const offers = DEMO ? demoOffers(q) : await searchDuffel(q);
-    send(res, 200, { demo: DEMO, offers: offers.slice(0, 50), searchedAt: new Date().toISOString() });
+    const offers = DEMO ? demoOffers(q) : await searchIgnav(q);
+    send(res, 200, { demo: DEMO, offers: offers.slice(0, 60), searchedAt: new Date().toISOString() });
   } catch (e) {
-    console.error("Search failed:", e.message);
-    send(res, e.status === 401 ? 500 : 502, {
-      error: e.status === 401 ? "The server's Duffel API key was rejected. Check DUFFEL_API_KEY." : `Search failed: ${e.message}`,
-    });
+    console.error("Search failed:", e.status, e.code || "", e.message);
+    const f = friendlyError(e);
+    send(res, f.status, { error: f.error });
+  }
+}
+
+async function handleBook(req, res) {
+  const b = await readJson(req);
+  if (!b) return send(res, 400, { error: "Bad request." });
+  if (APP_PIN && b.pin !== APP_PIN) return send(res, 401, { error: "Wrong PIN." });
+  const id = String(b.id || "");
+  if (!/^[A-Za-z0-9_-]{1,120}$/.test(id)) return send(res, 400, { error: "Unknown fare." });
+
+  try {
+    const links = DEMO || id.startsWith("demo_") ? demoLinks(b) : await bookingLinks(id);
+    send(res, 200, { demo: DEMO, links: links.slice(0, 12) });
+  } catch (e) {
+    console.error("Booking links failed:", e.status, e.code || "", e.message);
+    const f = friendlyError(e);
+    send(res, f.status, { error: f.error.replace("Search failed", "Could not load booking links") });
   }
 }
 
@@ -196,6 +315,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
 
   if (req.method === "POST" && url.pathname === "/api/search") return handleSearch(req, res);
+  if (req.method === "POST" && url.pathname === "/api/book") return handleBook(req, res);
   if (req.method === "GET" && url.pathname === "/api/config")
     return send(res, 200, { demo: DEMO, pinRequired: !!APP_PIN });
 
@@ -204,6 +324,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Flight Price Checker running at http://localhost:${PORT}`);
-  console.log(DEMO ? "DEMO MODE: no DUFFEL_API_KEY set, showing sample fares." : "LIVE MODE: searching real fares via Duffel.");
+  console.log(`FareScout running at http://localhost:${PORT}`);
+  console.log(DEMO ? "DEMO MODE: no IGNAV_API_KEY set, showing sample fares." : `LIVE MODE: searching real fares via Ignav (market ${MARKET}${THIRD_PARTY ? ", travel sites included" : ", airlines only"}).`);
 });
